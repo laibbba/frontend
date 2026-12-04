@@ -150,6 +150,19 @@ function Notifications({ role }) {
     }
   };
 
+  const getNotificationTypeLabel = (type) => {
+    switch (type) {
+      case "Invoice":
+        return "Invoice";
+      case "Payment":
+        return "Payment";
+      case "PaymentProof":
+        return "Payment Proof";
+      default:
+        return "Update";
+    }
+  };
+
   const formatDate = (date) => {
     if (!date) return "";
 
@@ -357,14 +370,22 @@ function Notifications({ role }) {
                       </span>
 
                       <span className="notifications-page-text">
-                        <strong>{notification.title}</strong>
-                        <span>{notification.message}</span>
-                        <small>{formatDate(notification.createdAt)}</small>
-                      </span>
+                        <span className="notifications-page-title-row">
+                          <strong>{notification.title}</strong>
+                          {!notification.isRead && (
+                            <span className="notification-unread-dot" />
+                          )}
+                        </span>
 
-                      {!notification.isRead && (
-                        <span className="notification-unread-dot" />
-                      )}
+                        <span>{notification.message}</span>
+
+                        <span className="notifications-page-meta">
+                          <span className="notification-type-badge">
+                            {getNotificationTypeLabel(notification.type)}
+                          </span>
+                          <small>{formatDate(notification.createdAt)}</small>
+                        </span>
+                      </span>
                     </button>
 
                     <div className="notifications-page-actions">

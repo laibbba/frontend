@@ -313,28 +313,28 @@ function CustomerActivity() {
               ) : (
                 activities.map((item) => (
                   <tr key={item._id}>
-                    <td>{formatDate(item.createdAt)}</td>
+                    <td data-label="Date & Time">{formatDate(item.createdAt)}</td>
 
-                    <td>
+                    <td data-label="Customer">
                       <div className="activity-user">
                         <strong>{item.userName || "Customer"}</strong>
                         <span>{item.userEmail || "—"}</span>
                       </div>
                     </td>
 
-                    <td>{getActionLabel(item.action)}</td>
+                    <td data-label="Action">{getActionLabel(item.action)}</td>
 
-                    <td>
+                    <td data-label="Module">
                       <span className="activity-module">
                         {item.module || "—"}
                       </span>
                     </td>
 
-                    <td className="activity-description">
+                    <td data-label="Description" className="activity-description">
                       {item.description || "—"}
                     </td>
 
-                    <td>
+                    <td data-label="Status">
                       <span
                         className={`activity-status ${
                           item.status === "Success" ? "success" : "failed"

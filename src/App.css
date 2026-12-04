@@ -1,6 +1,22 @@
 
+/* ============================================================================
+   GROWMIFY INVOICE MANAGEMENT SYSTEM — MAIN STYLESHEET
+   Logical Sections:
+   1.  Global Styles & Reset
+   2.  Authentication (Login / Forgot / Reset Password)
+   3.  Common Layouts & Components (Sidebar, Header, Tables, Modals, Badges)
+   4.  Invoice Template & Print Styles
+   5.  Light & Dark Theme Variables (Sage Green + Centralized Topbar Vars)
+   6.  Unified Topbar & Theme Toggle System (Desktop, Tablet, Mobile)
+   7.  Notifications (Dropdown & Full Page)
+   8.  Activity Logs (Admin & Customer)
+   9.  Admin Dashboard (KPIs & Recent Activity Accordions)
+   10. Customers & Password Management
+   11. Mobile & Tablet Responsive Redesign (All Admin & Customer Screens)
+   ============================================================================ */
+
 /* ===================================
-   GLOBAL STYLING
+   1. GLOBAL STYLING
 =================================== */
 
 * {
@@ -715,44 +731,15 @@ video {
   }
 }
 
-.admin-overview-card {
-  min-width: 0;
-  background: #fff;
-  padding: 24px;
-  border-radius: 10px;
-  border: 1px solid #e5e7eb;
-  border-left: 4px solid #64748b;
-}
+/* Removed obsolete .admin-overview-card, .overview-*, and .admin-recent-invoices rules */
 
-.admin-overview-card h3 {
-  color: #777;
-  font-size: 14px;
-  font-weight: 500;
-  margin: 0 0 15px;
-}
-
-.admin-overview-card h2 {
-  color: #202938;
-  font-size: 23px;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.admin-overview-card.overview-blue { border-left-color: #3b82f6; }
-.admin-overview-card.overview-green { border-left-color: #198754; }
-.admin-overview-card.overview-orange { border-left-color: #f59e0b; }
-.admin-overview-card.overview-purple { border-left-color: #8b5cf6; }
-.admin-overview-card.overview-red { border-left-color: #dc3545; }
-
-.admin-recent-invoices,
 .customer-recent-invoices {
   margin-top: 28px;
 }
 
-.admin-recent-invoices h2,
 .customer-recent-invoices h2 {
   font-size: 19px;
-  color: #033452;
+  color: var(--text-main, #35483A);
   margin-bottom: 18px;
 }
 
@@ -866,16 +853,6 @@ video {
   background: #202938;
   color: #fff;
   border-color: #202938;
-}
-
-.delete-button {
-  background: #dc3545;
-  color: #fff;
-  border: 0;
-}
-
-.delete-button:hover {
-  background: #b02a37;
 }
 
 /* ===================================
@@ -1035,29 +1012,7 @@ video {
   overflow-wrap: anywhere;
 }
 
-.payment-proof-placeholder {
-  background: #f5f5f5;
-  border: 1px dashed #ccc;
-  border-radius: 6px;
-  padding: 20px;
-  margin-top: 18px;
-  text-align: center;
-  color: #555;
-  font-size: 14px;
-}
-
-.payment-proof-placeholder p {
-  font-size: 12px;
-  color: #888;
-  margin-bottom: 0;
-}
-
-.payment-review-note {
-  color: #666;
-  font-size: 14px;
-  line-height: 1.6;
-  margin: 20px 0;
-}
+/* Removed obsolete .payment-proof-placeholder and .payment-review-note rules */
 
 .payment-modal-actions {
   display: flex;
@@ -1077,8 +1032,8 @@ video {
   font-size: 13px;
 }
 
-.payment-edit-button { background: #202938; }
-.payment-edit-button:hover { background: #354256; }
+.payment-edit-button { background: #456B52; }
+.payment-edit-button:hover { background: #355E48; }
 .payment-approve-button { background: #198754; }
 .payment-approve-button:hover { background: #146c43; }
 .payment-reject-button { background: #dc3545; }
@@ -1125,7 +1080,7 @@ video {
 .proof-submit-button {
   flex: 1;
   padding: 11px;
-  background: #202938;
+  background: #456B52;
   color: #fff;
   border: 0;
   border-radius: 5px;
@@ -1134,7 +1089,7 @@ video {
 }
 
 .proof-submit-button:hover {
-  background: #354256;
+  background: #355E48;
 }
 
 /* ===================================
@@ -1191,7 +1146,7 @@ video {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: #202938;
+  background: #456B52;
   color: #fff;
   border-radius: 50%;
   font-weight: 600;
@@ -1362,228 +1317,7 @@ video {
   color: #293C2E !important;
 }
 
-/* ===================================
-   AUTOMATIC INVOICE TEMPLATE - LEGACY
-=================================== */
-
-.invoice-document-wrapper {
-  width: 100%;
-}
-
-.invoice-template-toolbar {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 15px;
-}
-
-.invoice-template-toolbar button {
-  background: #202938;
-  color: #fff;
-  border: 0;
-  padding: 11px 18px;
-  border-radius: 5px;
-  cursor: pointer;
-}
-
-.invoice-document {
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  max-width: 850px;
-  margin: auto;
-  padding: 45px;
-  background: #fff;
-  border: 1px solid #e5e7eb;
-  color: #222;
-  font-family: Arial, sans-serif;
-}
-
-.invoice-watermark {
-  position: absolute;
-  top: 42%;
-  left: 15%;
-  font-size: 75px;
-  font-weight: bold;
-  color: #f5f5f5;
-  transform: rotate(-30deg);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.invoice-document > *:not(.invoice-watermark) {
-  position: relative;
-  z-index: 1;
-}
-
-.invoice-document-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  padding-bottom: 30px;
-  border-bottom: 2px solid #202938;
-}
-
-.invoice-brand-logo {
-  width: 42px;
-  height: 42px;
-  background: #202938;
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 25px;
-  font-weight: bold;
-  border-radius: 50%;
-}
-
-.invoice-brand h1 {
-  font-size: 20px;
-  margin: 10px 0 3px;
-  letter-spacing: 2px;
-}
-
-.invoice-brand p {
-  margin: 0;
-  font-size: 12px;
-  color: #777;
-}
-
-.invoice-heading {
-  text-align: right;
-}
-
-.invoice-heading h2 {
-  font-size: 30px;
-  margin: 0 0 8px;
-}
-
-.invoice-heading p {
-  color: #777;
-  font-size: 13px;
-}
-
-.invoice-parties {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 30px;
-  padding: 30px 0;
-}
-
-.invoice-parties h3,
-.invoice-bank-details h3 {
-  font-size: 12px;
-  letter-spacing: 1px;
-  color: #777;
-  margin-bottom: 12px;
-}
-
-.invoice-parties h4 {
-  font-size: 15px;
-  margin: 0 0 7px;
-}
-
-.invoice-parties p {
-  color: #777;
-  font-size: 13px;
-  margin: 0;
-  overflow-wrap: anywhere;
-}
-
-.invoice-meta {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
-  padding: 18px;
-  background: #f5f6f8;
-  margin-bottom: 25px;
-}
-
-.invoice-meta div {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.invoice-meta span {
-  color: #777;
-  font-size: 12px;
-}
-
-.invoice-meta strong {
-  font-size: 13px;
-}
-
-.invoice-document-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.invoice-document-table th {
-  background: #202938;
-  color: #fff;
-  text-align: left;
-  padding: 14px;
-  font-size: 13px;
-}
-
-.invoice-document-table td {
-  padding: 18px 14px;
-  border-bottom: 1px solid #ddd;
-  font-size: 13px;
-}
-
-.invoice-document-table th:last-child,
-.invoice-document-table td:last-child {
-  text-align: right;
-}
-
-.invoice-total {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 30px;
-  padding: 22px 14px;
-  border-bottom: 2px solid #202938;
-}
-
-.invoice-total span {
-  font-size: 14px;
-  font-weight: bold;
-}
-
-.invoice-total strong {
-  font-size: 20px;
-}
-
-.invoice-bank-details {
-  padding: 25px 0;
-}
-
-.invoice-bank-details p {
-  font-size: 12px;
-  color: #555;
-  margin: 8px 0;
-}
-
-.invoice-document-footer {
-  border-top: 1px solid #ddd;
-  padding-top: 20px;
-  text-align: center;
-}
-
-.invoice-document-footer p {
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.invoice-document-footer span,
-.invoice-document-footer small {
-  display: block;
-  color: #777;
-  font-size: 11px;
-  margin-top: 8px;
-}
+/* Removed obsolete AUTOMATIC INVOICE TEMPLATE - LEGACY (.invoice-document*, .invoice-watermark, .invoice-brand*, .invoice-parties, .invoice-meta, .invoice-total, .invoice-bank-details) */
 
 /* ===================================
    GROWMIFY INVOICE TEMPLATE
@@ -1702,6 +1436,7 @@ video {
   margin: 0 0 4mm;
   font-size: 30px;
   line-height: 1;
+  color: #ffffff !important;
 }
 
 .inv-title p {
@@ -1906,45 +1641,23 @@ video {
     padding: 22px 16px;
   }
 
-  .mobile-topbar {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    position: sticky;
-    top: 0;
-    z-index: 900;
-    height: 56px;
-    padding: 0 14px;
-    background: #202938;
-    color: #fff;
-    font-weight: 600;
-    font-size: 17px;
-  }
-
-  .menu-toggle {
-    width: 40px;
-    height: 40px;
-    border: 0;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 22px;
-    line-height: 1;
-    cursor: pointer;
-  }
+  /* Mobile & tablet topbar styles are centralized in the TOPBAR DESIGN SYSTEM section */
 
   .app-sidebar {
     position: fixed;
     top: 0;
     left: 0;
     bottom: 0;
-    z-index: 1100;
+    z-index: 1250;
     width: 270px;
     max-width: 82vw;
     height: 100vh;
     height: 100dvh;
     min-height: 0;
-    padding: 22px 16px;
+    padding: 18px 14px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     transform: translateX(-100%);
     transition: transform 0.25s ease;
     box-shadow: none;
@@ -1958,42 +1671,38 @@ video {
   .app-sidebar nav {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    gap: 4px;
+    padding-bottom: 12px;
   }
 
   .app-sidebar nav a {
     text-align: left;
-    padding: 13px;
-    font-size: 15px;
+    padding: 10px 12px;
+    font-size: 14px;
   }
 
   .sidebar-head {
-    margin-bottom: 26px;
-  }
-
-  .sidebar-close {
-    display: block;
-    width: 36px;
-    height: 36px;
-    border: 0;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    color: #fff;
-    font-size: 17px;
-    cursor: pointer;
+    margin-bottom: 16px;
+    flex-shrink: 0;
   }
 
   .sidebar-overlay {
     display: block;
     position: fixed;
     inset: 0;
-    z-index: 1090;
+    z-index: 1240;
     background: rgba(0, 0, 0, 0.5);
   }
 
   .sidebar-logout {
-    margin-top: auto;
+    margin-top: 16px;
+    flex-shrink: 0;
     text-align: left;
+    padding: 11px 13px;
   }
 
   .app-header {
@@ -2046,8 +1755,11 @@ video {
   }
 
   .invoice-actions .login-submit {
-    width: 100%;
-    height: 46px;
+    width: fit-content;
+    max-width: 100%;
+    height: auto;
+    min-height: 42px;
+    padding: 10px 18px;
   }
 
   
@@ -2092,21 +1804,28 @@ video {
   }
 
   .customer-profile-card .profile-save {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
   }
 
   .invoice-form-actions,
   .payment-modal-actions {
-    flex-direction: column-reverse;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
   }
 
   .invoice-form-actions .action-button,
   .invoice-form-actions .login-submit,
   .invoice-form-actions .proof-submit-button {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
+    flex: 0 0 auto;
     margin: 0;
-    min-height: 44px;
+    min-height: 40px;
+    padding: 9px 16px;
   }
 
   .invoice-modal-content {
@@ -2148,8 +1867,9 @@ video {
   }
 
   .inv-toolbar button {
-    width: 100%;
-    padding: 12px;
+    width: fit-content;
+    max-width: 100%;
+    padding: 10px 18px;
   }
 }
 
@@ -2373,19 +2093,48 @@ video {
     bottom: 0;
     height: 100vh;
     height: 100dvh;
-    overflow-x: hidden;
+    overflow: hidden;
+  }
+
+  .app-sidebar nav {
+    flex: 1 1 auto;
+    min-height: 0;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
   }
 
-  .app-sidebar nav {
+  .sidebar-logout {
     flex-shrink: 0;
+    margin-top: 16px;
+  }
+}
+
+/* Short viewports & mobile landscape: keep all drawer links accessible without crowding */
+@media (max-width: 900px) and (max-height: 620px) {
+  .app-sidebar {
+    padding: 14px 12px;
+  }
+
+  .sidebar-head {
+    margin-bottom: 10px;
+  }
+
+  .app-sidebar nav {
+    gap: 3px;
+  }
+
+  .app-sidebar nav a {
+    padding: 8px 11px;
+    font-size: 13px;
+  }
+
+  .app-sidebar .sidebar-section-toggle {
+    padding: 10px 11px 6px;
   }
 
   .sidebar-logout {
-    flex-shrink: 0;
-    margin-top: auto;
-    padding-bottom: 25px;
+    margin-top: 10px;
+    padding: 9px 11px;
   }
 }
 
@@ -2515,7 +2264,19 @@ video {
 /* Create Invoice - Light Theme */
 .invoices-heading-row .invoice-create-button {
   background: #EAF1EA;
+  color: #355E48;
   border: 1px solid #D5E2D5;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(53, 94, 72, 0.07);
+  transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invoices-heading-row .invoice-create-button:hover {
+  background: #DFEADF;
+  border-color: #C4D6C5;
+  box-shadow: 0 3px 8px rgba(53, 94, 72, 0.10);
 }
 
 /* Create Invoice - Dark Theme */
@@ -2871,20 +2632,20 @@ video {
 
 .app-header h1,
 .admin-header h1 {
-  color: #033452;
+  color: var(--text-main, #35483A);
 }
 
 .stat-card,
 .admin-overview-card,
 .profile-card {
-  border-color: #e1e8ed;
+  border-color: var(--border, #DCE5DC);
 }
 
 .admin-header button,
 .admin-header .login-submit,
 .invoice-actions .login-submit,
 .profile-save {
-  background: #033452;
+  background: var(--primary, #456B52);
   color: #fff;
   transition: background 0.2s;
 }
@@ -2893,41 +2654,21 @@ video {
 .admin-header .login-submit:hover,
 .invoice-actions .login-submit:hover,
 .profile-save:hover {
-  background: #064968;
+  background: var(--primary-hover, #355E48);
 }
 
 .invoice-table th {
-  background: #033452;
-  color: #fff;
+  background: #C3D2C2;
+  color: #35483A;
 }
 
 .invoice-table tbody tr:hover {
-  background: #f0f8f8;
-}
-
-.mobile-topbar {
-  background: #033452;
-}
-
-.menu-toggle {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.menu-toggle:hover {
-  background: #1fa3a3;
-}
-
-.sidebar-close {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.sidebar-close:hover {
-  background: #1fa3a3;
+  background: #E7EDE6;
 }
 
 .action-button:hover {
-  background: #033452;
-  border-color: #033452;
+  background: var(--primary, #456B52);
+  border-color: var(--primary, #456B52);
   color: #fff;
 }
 .profile-field input:focus,
@@ -3248,12 +2989,14 @@ video {
 
 @media (max-width: 600px) {
   .inv-bottom-actions {
-    justify-content: stretch;
+    justify-content: flex-end;
     padding: 0 10px;
   }
 
   .inv-bottom-actions button {
-    flex: 1 1 100%;
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
   }
 }
 
@@ -3482,44 +3225,7 @@ video {
   white-space: nowrap;
   height: 100%;
 }
-.icon-action-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  margin: 0 2px;
-  border: none;
-  border-radius: 0;
-  background: transparent;
-  color: #456B52;
-  cursor: pointer;
-  transition: color 0.2s ease;
-  vertical-align: middle;
-  box-shadow: none;
-}
-
-.icon-action-button:hover {
-  background: transparent;
-  color: #355E48;
-}
-
-.icon-action-button svg {
-  stroke-width: 1.8;
-}
-
-.delete-icon-button {
-  color: #ef4444;
-}
-
-.delete-icon-button:hover {
-  background: #fef2f2;
-}
-
-.icon-action-button svg {
-  stroke-width: 1.8;
-}
+/* Removed obsolete .icon-action-button and .delete-icon-button rules (replaced by three-dot action menu) */
 
 /* ===================================
    FIX: CUSTOMER MY INVOICES TABLE (10 COLUMNS)
@@ -3543,8 +3249,8 @@ video {
 .my-invoices-table th {
   height: auto;
   line-height: 1.4;
-  background: #033452;
-  color: #fff;
+  background: #C3D2C2;
+  color: #35483A;
 }
 
 .my-invoices-table th:nth-child(1) { min-width: 115px; }
@@ -3570,44 +3276,7 @@ video {
   padding: 9px 12px;
 }
 
-@media (max-width: 768px) {
-  .invoice-table-container:has(.my-invoices-table) {
-    overflow-x: auto;
-    background: #fff;
-    border: 1px solid #e8ebf0;
-    border-radius: 10px;
-  }
-
-  .invoice-table.my-invoices-table {
-    display: table;
-    width: max-content;
-    min-width: 1250px;
-    table-layout: auto;
-  }
-
-  .my-invoices-table thead { display: table-header-group; }
-  .my-invoices-table tbody { display: table-row-group; }
-  .my-invoices-table tr { display: table-row; }
-
-  .my-invoices-table th,
-  .my-invoices-table td {
-    display: table-cell;
-    padding: 12px;
-    white-space: nowrap;
-    text-align: left;
-  }
-
-  .my-invoices-table th {
-    background: #033452;
-    color: #fff;
-  }
-
-  .my-invoices-table td::before { content: none !important; display: none !important; }
-  .my-invoices-table td:nth-child(10) .action-button {
-    min-width: 120px;
-    margin-right: 6px;
-  }
-}
+/* Note: Legacy @media (max-width: 768px) table-forcing override removed so My Invoices renders as mobile cards */
 
 /* PAYMENT HISTORY MODAL */
 
@@ -3810,23 +3479,23 @@ video {
    ================================================== */
 
 .admin-main {
-  background: #f6f8fa;
+  background: var(--page-bg, #F1F4F0);
 }
 
 .app-header {
-  padding-bottom: 20px;
-  border-bottom: 1px solid #e8edf1;
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .app-header h1 {
-  color: #123b52;
+  color: var(--text-main, #35483A);
   font-size: 27px;
   font-weight: 700;
   letter-spacing: -0.45px;
 }
 
 .app-header p {
-  color: #748391;
+  color: var(--text-muted, #718073);
   font-size: 13px;
 }
 
@@ -3844,16 +3513,16 @@ video {
   min-height: 132px;
   padding: 21px 22px;
   overflow: hidden;
-  background: #fff;
-  border: 1px solid #e7edf1;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #DCE5DC);
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(18, 59, 82, 0.035);
+  box-shadow: 0 2px 8px rgba(53, 72, 58, 0.05);
   transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .dashboard-stats .stat-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(18, 59, 82, 0.075);
+  box-shadow: 0 8px 20px rgba(53, 72, 58, 0.09);
 }
 
 .dashboard-stats .stat-card:nth-child(-n + 3) {
@@ -3863,7 +3532,6 @@ video {
   grid-column: span 2;
   min-height: 145px;
   padding: 24px 26px;
-  background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
 }
 
 /* Small color accent on each card */
@@ -3874,23 +3542,27 @@ video {
   left: 0;
   width: 100%;
   height: 3px;
-  background: #1b7890;
+  background: #526D58;
 }
 
 .dashboard-stats .stat-card:nth-child(2)::before {
-  background: #29966b;
+  background: #3D8B5F;
 }
 
 .dashboard-stats .stat-card:nth-child(3)::before {
-  background: #d39a3c;
+  background: #C9913B;
 }
 
 .dashboard-stats .stat-card:nth-child(4)::before {
-  background: #315f82;
+  background: #456B52;
 }
 
 .dashboard-stats .stat-card:nth-child(5)::before {
-  background: #c58a38;
+  background: #6D9879;
+}
+
+.dashboard-stats .stat-card:nth-child(6)::before {
+  background: #B88643;
 }
 
 .dashboard-stats .stat-card h3 {
@@ -4296,8 +3968,8 @@ video {
   align-items: center;
   gap: 8px;
   padding: 12px 16px;
-  background: #e8f5f8;
-  color: #167087;
+  background: #E7EDE6;
+  color: #355E48;
   border-radius: 9px;
   font-size: 14px;
   font-weight: 600;
@@ -4306,8 +3978,8 @@ video {
 }
 
 .modal-content a:hover {
-  background: #d3edf2;
-  color: #435B49;
+  background: #DCE5DC;
+  color: #293C2E;
 }
 
 /* Admin note */
@@ -4333,13 +4005,14 @@ video {
 
 /* Close button */
 .modal-content > button {
-  width: 100%;
-  margin-top: 24px;
-  padding: 13px 18px;
+  width: fit-content;
+  max-width: 100%;
+  margin-top: 20px;
+  padding: 11px 22px;
   border-radius: 10px;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 650;
-  transition: 0.2s ease;
+  transition: background 0.2s ease, opacity 0.2s ease;
 }
 
 .modal-content > button:hover {
@@ -4426,7 +4099,7 @@ video {
   color-scheme: light;
 
   /* Light Theme */
-  --page-bg: #F4F7F4;
+  --page-bg: #F1F4F0;
   --surface: #FFFFFF;
   --surface-soft: #F8FAF8;
   --surface-muted: #E8F0E8;
@@ -4440,6 +4113,38 @@ video {
   --teal: #355E48;
   --primary: #456B52;
   --primary-hover: #355E48;
+
+  /* Notification & Card Semantic Aliases (Light Mode) */
+  --card-bg: var(--surface);
+  --text-color: var(--text-main);
+  --muted-text: var(--text-muted);
+  --border-color: var(--border);
+  --hover-bg: var(--surface-muted);
+  --primary-color: var(--primary);
+
+  /* =========================================================
+     CENTRALIZED TOPBAR / HEADER VARIABLES (LIGHT MODE)
+     Change these variables to customize ALL mobile & tablet headers across Admin & Customer screens
+     ========================================================= */
+
+  /* TOPBAR BACKGROUND COLOR - Change this to update all mobile & tablet headers */
+  --header-bg: #DCE5DC;
+
+  /* TOPBAR TITLE TEXT COLOR - Controls the app title text inside mobile & tablet headers */
+  --header-text: #293C2E;
+
+  /* TOPBAR ICON COLOR - Controls hamburger, notification bell, and theme toggle icons */
+  --header-icon: #2F4F3A;
+
+  /* TOPBAR BORDER COLOR - Controls the bottom header border */
+  --header-border: #C1D0C0;
+
+  /* TOPBAR HOVER STATE - Controls hover/active background for topbar icon buttons */
+  --header-hover: #CBD9CA;
+
+  /* NOTIFICATION BADGE - Controls unread count badge background & text color */
+  --header-badge-bg: #C84B4B;
+  --header-badge-text: #FFFFFF;
 }
 
 :root[data-theme="dark"] {
@@ -4460,6 +4165,38 @@ video {
   --teal: #A8C9AE;
   --primary: #A8C9AE;
   --primary-hover: #B7D2BB;
+
+  /* Notification & Card Semantic Aliases (Dark Mode) */
+  --card-bg: var(--surface);
+  --text-color: var(--text-main);
+  --muted-text: var(--text-muted);
+  --border-color: var(--border);
+  --hover-bg: var(--surface-muted);
+  --primary-color: var(--primary);
+
+  /* =========================================================
+     CENTRALIZED TOPBAR / HEADER VARIABLES (DARK MODE)
+     Change these variables to customize ALL mobile & tablet headers in Dark Mode
+     ========================================================= */
+
+  /* TOPBAR BACKGROUND COLOR - Change this to update all mobile & tablet headers in dark mode */
+  --header-bg: #3B4940;
+
+  /* TOPBAR TITLE TEXT COLOR - Controls the app title text inside mobile & tablet headers in dark mode */
+  --header-text: #F0F4F0;
+
+  /* TOPBAR ICON COLOR - Controls hamburger, notification bell, and theme toggle icons in dark mode */
+  --header-icon: #DDE9DF;
+
+  /* TOPBAR BORDER COLOR - Controls the bottom header border in dark mode */
+  --header-border: #526257;
+
+  /* TOPBAR HOVER STATE - Controls hover/active background for topbar icon buttons in dark mode */
+  --header-hover: #4B5B50;
+
+  /* NOTIFICATION BADGE - Controls unread count badge background & text color in dark mode */
+  --header-badge-bg: #E0635E;
+  --header-badge-text: #FFFFFF;
 }
 :root[data-theme="dark"] .invoice-table .invoice-actions .icon-action-button,
 :root[data-theme="dark"] .invoice-table .invoice-actions .icon-action-button:hover,
@@ -4801,10 +4538,6 @@ body,
     gap: 14px;
   }
 
-  .customer-payment-table {
-    min-width: 1180px;
-  }
-
   .invoice-table-container {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
@@ -4891,8 +4624,10 @@ body,
   }
 
   .profile-save {
-    width: 100%;
-    min-height: 46px;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 11px 22px;
   }
 
   .modal-content h2 {
@@ -4926,11 +4661,11 @@ body,
 
 /* =========================================================
    MOBILE TABLE LABEL VISIBILITY FIX
-========================================================= */
+   ========================================================= */
 
 @media (max-width: 768px) {
   .invoice-table td::before {
-    color: #34495e !important;
+    color: #526D58 !important;
     font-size: 13px !important;
     font-weight: 700 !important;
     opacity: 1 !important;
@@ -4939,19 +4674,19 @@ body,
   }
 
   :root[data-theme="dark"] .invoice-table td::before {
-    color: #ffffff !important;
+    color: #C3CEC5 !important;
     font-weight: 700 !important;
     opacity: 1 !important;
   }
 
   :root[data-theme="dark"] .customer-payment-table td {
-    color: #ffffff !important;
+    color: var(--text-main) !important;
   }
 }
 
 /* =========================================================
    MY INVOICES - MOBILE CARD LAYOUT
-========================================================= */
+   ========================================================= */
 
 @media (max-width: 768px) {
   .my-invoices-container {
@@ -4976,7 +4711,7 @@ body,
   .my-invoices-table tbody {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 14px;
     width: 100%;
   }
 
@@ -4984,28 +4719,30 @@ body,
     display: block;
     width: 100%;
     min-width: 0 !important;
-    padding: 12px;
+    padding: 12px 14px;
     border-radius: 12px;
-    background: #ffffff;
-    border: 1px solid #dce2e8;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    box-shadow: 0 2px 8px rgba(53, 72, 58, 0.05);
     box-sizing: border-box;
     overflow: hidden;
   }
 
   .my-invoices-table tbody td {
     display: flex !important;
-    align-items: flex-start;
+    align-items: center;
     justify-content: space-between;
     gap: 12px;
     width: 100%;
     min-width: 0;
-    padding: 11px 4px !important;
-    border-bottom: 1px solid #e8edf1;
+    padding: 10px 2px !important;
+    border-bottom: 1px solid var(--border) !important;
     text-align: right;
     box-sizing: border-box;
     white-space: normal;
     overflow-wrap: anywhere;
-    color: #263746;
+    color: var(--text-main) !important;
+    background: transparent !important;
   }
 
   .my-invoices-table tbody td::before {
@@ -5013,7 +4750,7 @@ body,
     display: block !important;
     flex: 0 0 42%;
     min-width: 0;
-    color: #34495e !important;
+    color: #526D58 !important;
     font-size: 12px;
     font-weight: 700;
     text-align: left;
@@ -5021,7 +4758,7 @@ body,
   }
 
   .my-invoices-table tbody td:last-child {
-    border-bottom: none;
+    border-bottom: none !important;
   }
 
   .my-invoices-table tbody td[colspan="10"] {
@@ -5035,157 +4772,104 @@ body,
 
   .my-invoices-table .my-invoice-actions {
     display: flex !important;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 8px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 12px !important;
   }
 
   .my-invoices-table .my-invoice-actions::before {
-    flex-basis: auto;
+    flex: 0 0 auto;
   }
 
-  .my-invoices-table .my-invoice-actions button {
-    width: 100%;
-    max-width: 100%;
-    margin: 0;
-    white-space: normal;
+  .my-invoices-table .my-invoice-icon-actions {
+    justify-content: flex-end !important;
+    gap: 8px !important;
   }
 
   :root[data-theme="dark"] .my-invoices-table tbody tr {
-    background: #536170;
-    border-color: #647382;
+    background: var(--surface) !important;
+    border-color: var(--border) !important;
   }
 
   :root[data-theme="dark"] .my-invoices-table tbody td {
-    color: #ffffff;
-    border-color: #687786;
+    color: var(--text-main) !important;
+    border-color: var(--border) !important;
   }
 
   :root[data-theme="dark"] .my-invoices-table tbody td::before {
-    color: #ffffff !important;
+    color: var(--text-muted) !important;
   }
 }
 
 @media (max-width: 400px) {
   .my-invoices-table tbody tr {
-    padding: 9px;
+    padding: 10px 12px;
   }
 
   .my-invoices-table tbody td {
     gap: 8px;
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .my-invoices-table tbody td::before {
-    font-size: 14px;
+    font-size: 12px;
     flex-basis: 40%;
   }
 }
 
 /* =========================================================
    UPLOAD PAYMENT PROOF - TEXT VISIBILITY FIX
-========================================================= */
+   ========================================================= */
 
 /* Invoice details */
 .proof-upload-modal .payment-detail span {
-  color: #34495e !important;
+  color: var(--text-muted, #526D58) !important;
   font-weight: 600;
 }
 
 .proof-upload-modal .payment-detail strong {
-  color: #1c2b38 !important;
+  color: var(--text-main, #35483A) !important;
   font-weight: 700;
 }
 
 /* Previously submitted file */
 .proof-upload-modal .selected-file-name {
-  color: #16803c !important;
+  color: #2E7D4B !important;
   font-weight: 600;
   overflow-wrap: anywhere;
 }
 
 /* Upload instructions */
 .proof-upload-modal .proof-upload-note {
-  color: #465563 !important;
+  color: var(--text-muted, #526D58) !important;
   font-weight: 500;
   line-height: 1.6;
 }
 
 /* Dark theme */
 :root[data-theme="dark"] .proof-upload-modal .payment-detail span {
-  color: #e2eaf2 !important;
+  color: var(--text-muted) !important;
 }
 
 :root[data-theme="dark"] .proof-upload-modal .payment-detail strong {
-  color: #ffffff !important;
+  color: var(--text-main) !important;
 }
 
 :root[data-theme="dark"] .proof-upload-modal .selected-file-name {
-  color: #65e695 !important;
+  color: #8FD4A4 !important;
 }
 
 :root[data-theme="dark"] .proof-upload-modal .proof-upload-note {
-  color: #f0f4f8 !important;
+  color: var(--text-muted) !important;
 }
 
 /* =========================================================
-   MOBILE THEME TOGGLE
-========================================================= */
+   DASHBOARD CARDS & PAGE BACKGROUND
+   ========================================================= */
 
-@media (max-width: 768px) {
-  .desktop-theme-toggle {
-    display: none !important;
-  }
-
-  .mobile-topbar {
-    display: flex;
-    align-items: center !important;
-  }
-
-  .mobile-topbar-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 12px;
-    height: auto;
-  }
-
-  .mobile-topbar-left .mobile-theme-toggle {
-    position: static !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: auto !important;
-    height: auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    transform: none !important;
-    background: transparent !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    outline: none !important;
-    font-size: 20px !important;
-    line-height: 1 !important;
-  }
-}
-
-/* Hide mobile toggle on desktop */
-@media (min-width: 769px) {
-  .mobile-theme-toggle {
-    display: none !important;
-  }
-}
-
-
-/* =========================================================
-   TARGETED FIXES - PRESERVE THE EXISTING DESIGN
-   Only layout, responsive alignment and page-background fixes.
-========================================================= */
-
-/* Dashboard cards: 4 on desktop, 2 on tablet/mobile, 1 on very small phones.
-   Keep the existing card colors, borders, typography and inner styling. */
 @media (min-width: 901px) {
   .dashboard-stats {
     grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -5220,13 +4904,12 @@ body,
   }
 }
 
-/* Keep the page background continuous while scrolling in either theme.
-   Do not change the existing card or component colors. */
+/* Keep the page background continuous while scrolling in either theme. */
 html,
 body,
 #root {
   min-height: 100%;
-  background: var(--page-bg, #f4f6f9);
+  background: var(--page-bg, #F1F4F0);
 }
 
 html {
@@ -5241,7 +4924,7 @@ body {
 .admin-dashboard {
   width: 100%;
   min-width: 0;
-  background: var(--page-bg, #f4f6f9);
+  background: var(--page-bg, #F1F4F0);
 }
 
 .admin-main {
@@ -5249,87 +4932,34 @@ body {
   background: transparent;
 }
 
-/* Mobile topbar: keep menu, title/name and utility icons vertically aligned.
-   Theme toggle stays icon-only with no button background or large hitbox styling. */
-@media (max-width: 768px) {
-  .mobile-topbar {
-    width: 100%;
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    box-sizing: border-box;
-  }
+/* =========================================================
+   UNIFIED TOPBAR & THEME TOGGLE SYSTEM (DESKTOP + TABLET + MOBILE)
+   Uses centralized variables from :root and :root[data-theme="dark"]
+   ========================================================= */
 
-  .mobile-topbar-left {
-    min-width: 0;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .mobile-topbar-left > * {
-    flex-shrink: 0;
-  }
-
-  .mobile-topbar-left .mobile-theme-toggle,
-  .mobile-topbar .mobile-theme-toggle {
-    position: static !important;
-    display: inline-flex !important;
-    align-items: center;
-    justify-content: center;
-    width: auto !important;
-    height: auto !important;
-    min-width: 0 !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    transform: none !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    color: inherit;
-    font-size: 20px !important;
-    line-height: 1 !important;
-  }
-
-  .mobile-topbar > * {
-    min-width: 0;
-  }
-}
-
-/* Prevent fixed desktop theme control from affecting the mobile header. */
-@media (min-width: 769px) {
-  .desktop-theme-toggle {
-    display: block;
-  }
-
+@media (min-width: 901px) {
+  .mobile-topbar,
   .mobile-theme-toggle {
     display: none !important;
   }
-}
 
-/* =========================================
-   FIXED TOP CONTROLS - DESKTOP
-========================================= */
-
-@media (min-width: 901px) {
   .desktop-theme-toggle {
     position: fixed !important;
-    top: 18px !important;
-    right: 28px !important;
+    top: 0 !important;
+    left: 240px !important;
+    right: 0 !important;
+    height: 64px !important;
+    padding: 0 32px !important;
     z-index: 1200 !important;
 
     display: flex !important;
     flex-direction: row !important;
     align-items: center !important;
-    justify-content: center !important;
+    justify-content: flex-end !important;
     gap: 18px !important;
 
     width: auto !important;
-    height: 42px !important;
+    background: var(--page-bg, #F1F4F0) !important;
   }
 
   .desktop-theme-toggle .notification-wrapper {
@@ -5345,63 +4975,227 @@ body {
     justify-content: center !important;
     flex-shrink: 0 !important;
   }
+
+  .admin-main {
+    margin-left: 240px !important;
+    padding-top: 64px !important;
+  }
+
+  .app-sidebar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 240px !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    padding: 22px 18px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .app-sidebar .sidebar-head {
+    margin-bottom: 18px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .app-sidebar nav {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    gap: 5px !important;
+    padding-bottom: 12px !important;
+    overflow-y: auto !important;
+  }
+
+  .app-sidebar nav a {
+    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+  }
+
+  .app-sidebar .sidebar-section-toggle {
+    padding: 12px 12px 6px !important;
+  }
+
+  .app-sidebar .sidebar-logout {
+    margin-top: auto !important;
+    flex-shrink: 0 !important;
+  }
 }
 
-/* =========================================
-   FIXED TOPBAR - MOBILE AND TABLET
-========================================= */
-
+/* Mobile and Tablet Fixed Topbar (<= 900px) */
 @media (max-width: 900px) {
+  .desktop-theme-toggle {
+    display: none !important;
+  }
+
   .admin-dashboard {
     padding-top: 56px !important;
   }
 
-  .mobile-topbar {
+  .mobile-topbar,
+  .mobile-topbar.topbar-bg {
     position: fixed !important;
     top: 0 !important;
     left: 0 !important;
     right: 0 !important;
+    z-index: 1200 !important;
 
     width: 100% !important;
+    min-width: 0 !important;
     height: 56px !important;
     min-height: 56px !important;
+    padding: 0 12px !important;
 
-    display: flex !important;
+    display: grid !important;
+    grid-template-columns: 92px minmax(0, 1fr) 92px !important;
     align-items: center !important;
-    justify-content: space-between !important;
-
-    z-index: 1200 !important;
+    gap: 8px !important;
     box-sizing: border-box !important;
+
+    /* TOPBAR BACKGROUND COLOR - Change --header-bg in :root to update all mobile & tablet headers */
+    background: var(--header-bg) !important;
+
+    /* TOPBAR TITLE TEXT COLOR - Change --header-text in :root */
+    color: var(--header-text) !important;
+
+    /* TOPBAR BORDER COLOR - Controls the bottom header border */
+    border-bottom: 1px solid var(--header-border) !important;
+
+    box-shadow: 0 2px 10px rgba(30, 48, 36, 0.08);
   }
 
   .mobile-topbar-left {
+    justify-self: start !important;
     display: flex !important;
     align-items: center !important;
+    justify-content: flex-start !important;
     flex-shrink: 0 !important;
-  }
-
-  .mobile-topbar > span {
-    flex: 1 !important;
-    text-align: center !important;
     min-width: 0 !important;
   }
 
-  .mobile-topbar > .notification-wrapper {
-    position: relative !important;
+  .mobile-topbar-title {
+    justify-self: center !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    text-align: center !important;
+    font-size: clamp(15px, 3.8vw, 17px) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.2px;
+    line-height: 1.2 !important;
+    color: var(--header-text) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .mobile-topbar-right {
+    justify-self: end !important;
     display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .mobile-topbar .menu-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+
+    /* TOPBAR ICON COLOR - Controls hamburger menu icon color */
+    color: var(--header-icon) !important;
+
+    cursor: pointer !important;
+    transition: background 0.2s ease, color 0.2s ease !important;
+  }
+
+  .mobile-topbar .menu-toggle:hover,
+  .mobile-topbar .menu-toggle:active {
+    /* TOPBAR HOVER STATE - Controls hamburger hover/active background */
+    background: var(--header-hover) !important;
+  }
+
+  .mobile-topbar-right .notification-wrapper {
+    position: relative !important;
+    display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
     flex-shrink: 0 !important;
   }
 
-  .mobile-topbar .notification-bell {
+  .mobile-topbar .notification-bell,
+  .mobile-topbar .mobile-theme-toggle {
     position: static !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 40px !important;
+    height: 40px !important;
+    min-width: 40px !important;
+    min-height: 40px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+
+    /* TOPBAR ICON COLOR - Controls notification bell & theme toggle icon color */
+    color: var(--header-icon) !important;
+
+    cursor: pointer !important;
+    transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease !important;
+  }
+
+  .mobile-topbar .notification-bell:hover,
+  .mobile-topbar .notification-bell:active,
+  .mobile-topbar .mobile-theme-toggle:hover,
+  .mobile-topbar .mobile-theme-toggle:active {
+    /* TOPBAR HOVER STATE - Controls bell & theme toggle hover background */
+    background: var(--header-hover) !important;
+  }
+
+  .mobile-topbar .notification-bell {
+    position: relative !important;
+  }
+
+  .mobile-topbar .notification-badge {
+    top: 2px !important;
+    right: 2px !important;
+    min-width: 18px !important;
+    height: 18px !important;
+    font-size: 10px !important;
+
+    /* NOTIFICATION BADGE - Contrasting accent & border matching topbar */
+    background: var(--header-badge-bg) !important;
+    color: var(--header-badge-text) !important;
+    border: 2px solid var(--header-bg) !important;
+  }
+
+  /* Ensure slide-out sidebar and overlay stack cleanly above fixed topbar */
+  .sidebar-overlay {
+    z-index: 1240 !important;
+  }
+
+  .app-sidebar {
+    z-index: 1250 !important;
   }
 }
 
 /* =========================================
    NOTIFICATION DROPDOWN POSITION
-========================================= */
+   ========================================= */
 
 .notification-wrapper {
   position: relative;
@@ -5413,27 +5207,6 @@ body {
   right: 0 !important;
   z-index: 1300 !important;
   max-width: calc(100vw - 24px);
-}
-/* =========================================
-   FIX: DESKTOP TOP CONTROLS (bell + theme)
-   Icons content ke upar overlap na karein
-========================================= */
-
-@media (min-width: 901px) {
-  .desktop-theme-toggle {
-    left: 240px !important;
-    right: 0 !important;
-    top: 0 !important;
-    height: 64px !important;
-    padding: 0 32px !important;
-    justify-content: flex-end !important;
-    background: var(--page-bg, #f4f6f9) !important;
-    z-index: 1200 !important;
-  }
-
-  .admin-main {
-    padding-top: 64px !important;
-  }
 }
 /* Professional Notification Dropdown */
 
@@ -5466,20 +5239,21 @@ body {
 
 .notification-badge {
   position: absolute;
-  top: -5px;
-  right: -5px;
-  min-width: 19px;
-  height: 19px;
+  top: 2px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
   padding: 0 5px;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 20px;
-  background: #e5484d;
-  color: #fff;
-  font-size: 11px;
+  /* NOTIFICATION BADGE - Contrasting accent */
+  background: var(--header-badge-bg, #C84B4B);
+  color: var(--header-badge-text, #FFFFFF);
+  font-size: 10px;
   font-weight: 600;
-  border: 2px solid var(--card-bg, #fff);
+  border: 2px solid var(--surface, #FFFFFF);
 }
 
 .notification-panel {
@@ -5524,7 +5298,7 @@ body {
 .notification-panel-footer button {
   border: 0;
   background: transparent;
-  color: var(--primary-color, #4776d0);
+  color: var(--primary, #456B52);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -5602,7 +5376,7 @@ body {
   flex-shrink: 0;
   margin-top: 5px;
   border-radius: 50%;
-  background: #4776d0;
+  background: #526D58;
 }
 
 .notification-delete {
@@ -5710,8 +5484,8 @@ body {
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: #edf3ff;
-  color: #4776d0;
+  background: #E7EDE6;
+  color: #456B52;
 }
 
 .notifications-heading h2 {
@@ -5764,13 +5538,23 @@ body {
 }
 
 .notification-mark-all-btn {
-  background: #4776d0;
+  background: #456B52;
   color: #ffffff;
-  border-color: #4776d0;
+  border-color: #456B52;
 }
 
 .notification-mark-all-btn:hover {
-  background: #3866bd;
+  background: #355E48;
+}
+
+:root[data-theme="dark"] .notification-mark-all-btn {
+  background: #DCE5DC;
+  color: #293C2E;
+  border-color: #C7D3C6;
+}
+
+:root[data-theme="dark"] .notification-mark-all-btn:hover {
+  background: #B9CCB8;
 }
 
 /* Summary cards */
@@ -5803,8 +5587,8 @@ body {
 }
 
 .total-icon {
-  background: #edf3ff;
-  color: #4776d0;
+  background: #E7EDE6;
+  color: #456B52;
 }
 
 .unread-icon {
@@ -6192,32 +5976,7 @@ body {
   .notifications-page-actions button span {
     display: none;
   }
-  }/* =========================================================
-   ADMIN DASHBOARD - DARK MODE SAGE CARDS
-========================================================= */
-
-:root[data-theme="dark"] .admin-overview-card {
-  background: #414F44 !important;
-  border: 1px solid #59695B !important;
-  border-left: 4px solid #91A991 !important;
-  box-shadow: 0 3px 12px rgba(20, 30, 25, 0.08);
-}
-
-:root[data-theme="dark"] .admin-overview-card.overview-blue,
-:root[data-theme="dark"] .admin-overview-card.overview-green,
-:root[data-theme="dark"] .admin-overview-card.overview-orange,
-:root[data-theme="dark"] .admin-overview-card.overview-purple,
-:root[data-theme="dark"] .admin-overview-card.overview-red {
-  border-left-color: #91A991 !important;
-}
-
-:root[data-theme="dark"] .admin-overview-card h3 {
-  color: #C1CCBF !important;
-}
-
-:root[data-theme="dark"] .admin-overview-card h2 {
-  color: #F0F3EE !important;
-}
+  }/* Removed obsolete .admin-overview-card dark mode rules */
 
 
 /* =========================================================
@@ -6226,12 +5985,11 @@ body {
 
 .theme-toggle {
   color: #526D58;
-  transition: color 0.2s ease, transform 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
 .theme-toggle:hover {
   color: #435B49;
-  transform: rotate(12deg);
 }
 
 :root[data-theme="dark"] .theme-toggle {
@@ -6961,14 +6719,16 @@ body {
 .app-sidebar {
   box-sizing: border-box;
   height: 100vh;
+  height: 100dvh;
   min-height: 0;
   overflow: hidden;
 }
 
 .app-sidebar nav {
-  flex: 1;
+  flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
+  padding-bottom: 12px;
 }
 
 
@@ -7032,11 +6792,12 @@ body {
 }
 
 
-/* Logout stays at bottom */
+/* Logout stays clearly separated at the bottom */
 
 .sidebar-logout {
-  margin-top: auto;
+  margin-top: 16px;
   flex-shrink: 0;
+  border-top: 1px solid #C7D3C6;
 }
 
 
@@ -7156,7 +6917,7 @@ body {
     margin: 0 auto !important;
     width: 210mm !important;
     height: 297mm !important;
-    zoom: 0.9 !important;
+    zoom: 1 !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
   }
@@ -7807,8 +7568,9 @@ body {
   margin-top: 22px;
   overflow: visible;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 14px;
   background: var(--surface);
+  box-shadow: 0 3px 14px rgba(35, 55, 42, 0.05);
 }
 
 .customers-table {
@@ -7819,14 +7581,18 @@ body {
 
 .customers-table th,
 .customers-table td {
-  padding: 13px 9px;
+  padding: 15px 14px;
   border-bottom: 1px solid var(--border);
   color: var(--text-main);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
   vertical-align: middle;
   white-space: normal;
   overflow-wrap: anywhere;
+}
+
+.customers-table td:first-child {
+  font-weight: 600;
 }
 
 .customers-table th {
@@ -7834,11 +7600,9 @@ body {
   color: var(--text-main);
   font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
   text-align: left;
-}
-.customers-table th,
-.customers-table td {
-  font-size: 15px;
 }
 
 .customers-table tbody tr:last-child td {
@@ -7894,49 +7658,7 @@ body {
   color: var(--text-muted) !important;
 }
 
-/* Password controls */
-.customer-password-actions {
-  display: flex;
-  flex-wrap: nowrap;
-  align-items: center;
-  gap: 6px;
-  width: 100%;
-  min-width: 0;
-}
-
-.customer-password-btn,
-.customer-reset-link-btn {
-  display: inline-flex;
-  flex: 1 1 0;
-  min-width: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  min-height: 32px;
-  padding: 6px 4px;
-  border: 1px solid #a8bda9;
-  border-radius: 6px;
-  background: var(--surface-soft);
-  color: var(--text-main);
-  font: inherit;
-  font-size: 11px;
-  font-weight: 600;
-  line-height: 1.2;
-  white-space: nowrap;
-  cursor: pointer;
-  transition: background 0.2s ease, border-color 0.2s ease;
-}
-
-.customer-password-btn:hover,
-.customer-reset-link-btn:hover {
-  background: var(--surface-muted);
-  border-color: #829d87;
-}
-
-.customer-reset-link-btn:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
+/* Removed obsolete .customer-password-actions, .customer-password-btn, and .customer-reset-link-btn rules */
 
 /* Three-dot actions menu */
 .customers-table th:last-child,
@@ -8075,11 +7797,18 @@ body {
   .customer-mobile-card {
     width: 100%;
     min-width: 0;
-    padding: 15px;
+    padding: 16px;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-top: 3px solid var(--primary, #456B52);
+    border-radius: 14px;
     background: var(--surface);
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    box-shadow: 0 4px 14px rgba(35, 55, 42, 0.06);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .customer-mobile-card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(35, 55, 42, 0.09);
   }
 
   .customer-mobile-card-header {
@@ -8095,6 +7824,7 @@ body {
     display: flex;
     align-items: center;
     gap: 10px;
+    flex: 1 1 auto;
     min-width: 0;
   }
 
@@ -8116,10 +7846,17 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--surface-muted);
-    color: var(--text-main);
+    background: linear-gradient(135deg, #DCE5DC 0%, #C7D8C7 100%);
+    color: #2F4F3A;
     font-size: 17px;
     font-weight: 700;
+    border: 1px solid #B9CCB8;
+  }
+
+  :root[data-theme="dark"] .customer-mobile-logo-placeholder {
+    background: linear-gradient(135deg, #4D5B50 0%, #3F4D42 100%);
+    color: #E1E9E2;
+    border-color: #5E6E61;
   }
 
   .customer-mobile-title {
@@ -8132,11 +7869,13 @@ body {
     font-size: 14px;
     font-weight: 650;
     line-height: 1.4;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+    word-break: normal;
   }
 
   .customer-mobile-card-header .customer-actions-menu {
-    flex: 0 0 auto;
+    width: auto !important;
+    flex: 0 0 auto !important;
   }
 
   .customer-mobile-details {
@@ -8146,11 +7885,22 @@ body {
     padding: 13px 0;
   }
 
+  .customer-mobile-details {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
   .customer-mobile-detail {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     min-width: 0;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: var(--surface-soft, #F8FAF8);
+    border: 1px solid var(--border);
   }
 
   .customer-mobile-detail span,
@@ -8219,13 +7969,22 @@ body {
    CUSTOMER EDIT MODAL - PASSWORD MANAGEMENT
 ========================================================= */
 
-/* The password column was moved into Edit Customer, so use six columns. */
-.customers-table th:nth-child(1) { width: 19%; }
-.customers-table th:nth-child(2) { width: 20%; }
-.customers-table th:nth-child(3) { width: 10%; }
-.customers-table th:nth-child(4) { width: 22%; }
-.customers-table th:nth-child(5) { width: 17%; }
-.customers-table th:nth-child(6) { width: 12%; }
+/* Balanced 6-column widths for Desktop Customers table */
+.customers-table th:nth-child(1),
+.customers-table td:nth-child(1) { width: 18%; }
+.customers-table th:nth-child(2),
+.customers-table td:nth-child(2) { width: 24%; }
+.customers-table th:nth-child(3),
+.customers-table td:nth-child(3) {
+  width: 16%;
+  white-space: nowrap;
+}
+.customers-table th:nth-child(4),
+.customers-table td:nth-child(4) { width: 22%; }
+.customers-table th:nth-child(5),
+.customers-table td:nth-child(5) { width: 11%; }
+.customers-table th:nth-child(6),
+.customers-table td:nth-child(6) { width: 9%; }
 
 .customer-edit-modal {
   width: min(100%, 620px);
@@ -8468,34 +8227,45 @@ body {
   }
 
   .customer-password-management-actions {
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
   }
 
   .customer-save-password-btn,
   .customer-send-reset-link-btn {
-    width: 100%;
-    flex-basis: auto;
+    width: fit-content;
+    max-width: 100%;
+    flex: 0 0 auto;
   }
 }
 
 
-/* Light Mode */
-.notification-bell-icon,
-.theme-toggle svg {
+/* Desktop Top Controls Icon Colors */
+.desktop-theme-toggle .notification-bell-icon,
+.desktop-theme-toggle .theme-toggle svg {
   color: #355E48 !important;
   stroke: #355E48 !important;
   fill: none !important;
 }
 
-/* Dark Mode */
-:root[data-theme="dark"] .notification-bell-icon,
-:root[data-theme="dark"] .theme-toggle svg {
+:root[data-theme="dark"] .desktop-theme-toggle .notification-bell-icon,
+:root[data-theme="dark"] .desktop-theme-toggle .theme-toggle svg {
   color: #E1E9E2 !important;
   stroke: #E1E9E2 !important;
   fill: none !important;
 }
+
+/* Mobile & Tablet Topbar Icon Colors (Controlled via centralized --header-icon variable) */
+.mobile-topbar .menu-toggle svg,
+.mobile-topbar .notification-bell-icon,
+.mobile-topbar .theme-toggle svg {
+  color: var(--header-icon) !important;
+  stroke: var(--header-icon) !important;
+  fill: none !important;
+}
+
 .notification-bell:hover .notification-bell-icon {
-  stroke: #8EBA98;
+  opacity: 0.85;
 }
 
 /* INVOICE THREE DOT ACTION MENU */
@@ -8504,6 +8274,11 @@ body {
   text-align: center;
   width: 80px;
   position: relative;
+}
+
+/* Allow three-dot dropdown menus to open cleanly outside the table container */
+.invoice-table-container:has(.invoice-actions-menu) {
+  overflow: visible !important;
 }
 
 .invoice-actions-menu {
@@ -8766,7 +8541,8 @@ body {
   }
 
   .browser-notification-enable {
-    width: 100%;
+    width: fit-content;
+    max-width: 100%;
   }
 } .browser-notification-enable {
   display: inline-flex;
@@ -8781,4 +8557,559 @@ body {
   height: 16px;
   flex-shrink: 0;
   display: block;
+}
+
+/* =========================================================
+   MOBILE & TABLET RESPONSIVE REDESIGN (ALL ADMIN & CUSTOMER SCREENS)
+   ========================================================= */
+
+/* Payment modal detail rows that wrap <p> elements (Admin Invoices Record Payment) */
+.payment-modal-content .payment-detail:has(> p) {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.payment-modal-content .payment-detail > p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.payment-modal-content .payment-detail > p strong {
+  color: var(--text-muted);
+  margin-right: 6px;
+}
+
+:root[data-theme="dark"] .payment-proof-modal .payment-proof-modal-close {
+  color: var(--text-main) !important;
+}
+
+:root[data-theme="dark"] .payment-proof-modal .payment-proof-modal-close:hover {
+  background: var(--surface-muted) !important;
+  color: #F29B96 !important;
+}
+
+/* Tablet Landscape (901px - 1180px, sidebar visible) */
+@media (min-width: 901px) and (max-width: 1180px) {
+  .admin-main {
+    padding: 26px 24px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px;
+  }
+
+  .dashboard-stats .stat-card:nth-child(n) {
+    grid-column: span 1 !important;
+  }
+
+  .invoice-table th,
+  .invoice-table td {
+    padding: 13px 10px;
+    font-size: 13px;
+  }
+
+  .customers-table th,
+  .customers-table td {
+    padding: 12px 8px;
+    font-size: 13px;
+  }
+}
+
+/* Tablet Portrait & Small Landscape (601px - 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .admin-main {
+    padding: 24px 20px;
+  }
+
+  /* Customers: 2-column card grid on tablet instead of stretched single column */
+  .customers-mobile-view {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+
+  /* Notifications: keep 3 summary cards in a clean row on tablet */
+  .notifications-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .notification-summary-card {
+    padding: 14px !important;
+  }
+
+  /* Activity Logs: balanced 3-column summary and filter layout on tablet */
+  .activity-summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+
+  .activity-filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+
+  .activity-search-field {
+    grid-column: span 2 !important;
+  }
+
+  /* Admin KPI counts stay 4 across on tablet */
+  .admin-kpi-counts {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  /* Profile cards use available tablet width cleanly */
+  .profile-card,
+  .customer-profile-card {
+    max-width: 100%;
+  }
+}
+
+/* Mobile & Small Tablet (<= 900px): Notification dropdown alignment */
+@media (max-width: 900px) {
+  .notification-panel {
+    position: fixed !important;
+    top: 64px !important;
+    right: 12px !important;
+    width: min(370px, calc(100vw - 24px)) !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+
+  /* Receipt & Invoice Preview Modal responsiveness */
+  .receipt-modal-toolbar {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .receipt-print-area {
+    overflow-x: auto;
+  }
+}
+
+/* Mobile Card Tables & Activity Logs (<= 768px) */
+@media (max-width: 768px) {
+  /* Restore crisp elevated card surfaces for mobile tables in Light & Dark Mode */
+  :root:not([data-theme="dark"]) .invoice-table-container,
+  :root[data-theme="dark"] .invoice-table-container {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  :root:not([data-theme="dark"]) .invoice-table tbody tr,
+  :root[data-theme="dark"] .invoice-table tbody tr {
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(30, 50, 36, 0.06);
+  }
+
+  :root:not([data-theme="dark"]) .admin-accordion-content .invoice-table tbody tr,
+  :root[data-theme="dark"] .admin-accordion-content .invoice-table tbody tr {
+    background: var(--surface-soft) !important;
+    box-shadow: none;
+  }
+
+  :root:not([data-theme="dark"]) .invoice-table td,
+  :root[data-theme="dark"] .invoice-table td {
+    background: transparent !important;
+    color: var(--text-main) !important;
+    border-bottom: 1px solid var(--border) !important;
+  }
+
+  :root:not([data-theme="dark"]) .invoice-table tbody tr:hover td,
+  :root[data-theme="dark"] .invoice-table tbody tr:hover td {
+    background: transparent !important;
+  }
+
+  .invoice-table tbody td:last-child {
+    border-bottom: none !important;
+  }
+
+  /* Fix Admin Invoices three-dot action cell width & dropdown alignment on mobile cards */
+  .invoice-table td.invoice-actions {
+    width: 100% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 10px 0 4px !important;
+    text-align: right !important;
+  }
+
+  .invoice-table td.invoice-actions::before {
+    display: block !important;
+    content: attr(data-label) !important;
+  }
+
+  .invoice-table td.invoice-actions .invoice-actions-menu {
+    margin-left: auto;
+  }
+
+  .invoice-actions-dropdown {
+    right: 0 !important;
+    left: auto !important;
+    max-width: calc(100vw - 48px);
+  }
+
+  /* Fix Payments table proof badge + eye button alignment on mobile cards */
+  .payment-proof-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 10px !important;
+    min-width: 0 !important;
+  }
+
+  /* Activity Logs & Customer Activity: transform table into readable mobile cards */
+  .activity-table-wrapper {
+    overflow: visible !important;
+  }
+
+  .activity-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .activity-table thead {
+    display: none !important;
+  }
+
+  .activity-table tbody {
+    display: flex !important;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .activity-table tbody tr {
+    display: block !important;
+    padding: 6px 14px;
+    background: var(--surface-soft) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px;
+  }
+
+  :root[data-theme="dark"] .activity-table tbody tr {
+    background: #3B483F !important;
+    border-color: var(--border) !important;
+  }
+
+  .activity-table tbody td {
+    display: flex !important;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 0 !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--border) !important;
+    text-align: right;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .activity-table tbody td:last-child {
+    border-bottom: none !important;
+  }
+
+  .activity-table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 36%;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: var(--text-muted);
+    text-align: left;
+  }
+
+  .activity-table tbody td.activity-table-message {
+    display: block !important;
+    text-align: center !important;
+    height: auto !important;
+    padding: 24px 10px !important;
+  }
+
+  .activity-table tbody td.activity-table-message::before {
+    display: none !important;
+  }
+
+  .activity-user {
+    align-items: flex-end;
+    text-align: right;
+    min-width: 0;
+  }
+
+  .activity-description {
+    min-width: 0 !important;
+    max-width: none !important;
+    text-align: right;
+  }
+}
+
+/* Mobile Phones (<= 600px) */
+@media (max-width: 600px) {
+  .notifications-summary {
+    grid-template-columns: 1fr !important;
+    gap: 10px !important;
+  }
+
+  .admin-kpi-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    row-gap: 16px;
+  }
+
+  .admin-kpi-count-item:nth-child(odd) {
+    padding-left: 0;
+    border-right: 1px solid var(--border);
+  }
+
+  .admin-kpi-count-item:nth-child(even) {
+    border-right: none;
+    padding-right: 0;
+  }
+}
+
+/* =========================================================
+   NOTIFICATIONS SCREEN - MOBILE & TABLET UI REDESIGN
+   ========================================================= */
+
+.notifications-page-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.notifications-page-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.notification-type-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-muted, #E8F0E8);
+  color: var(--primary, #456B52);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.25px;
+  text-transform: uppercase;
+}
+
+:root[data-theme="dark"] .notification-type-badge {
+  background: #4D5B50;
+  color: #C8DFCA;
+}
+
+.notifications-page-item.unread {
+  border-left: 3px solid var(--primary, #456B52);
+}
+
+:root[data-theme="dark"] .notifications-page-item.unread {
+  border-left-color: #A8C9AE;
+}
+
+/* Tablet Notifications (601px - 900px) */
+@media (min-width: 601px) and (max-width: 900px) {
+  .notifications-page .notifications-container {
+    padding: 18px !important;
+  }
+
+  .notifications-page .notifications-toolbar {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+  }
+
+  .notifications-toolbar-actions {
+    width: auto !important;
+    justify-content: flex-end;
+  }
+
+  .notifications-page-item {
+    padding: 15px 16px;
+    gap: 14px;
+  }
+}
+
+/* Mobile Notifications (<= 600px) */
+@media (max-width: 600px) {
+  .notifications-page .notifications-container {
+    padding: 0 !important;
+    margin-top: 16px !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .notifications-page .notifications-toolbar {
+    padding: 14px !important;
+    margin-bottom: 12px !important;
+    background: var(--surface) !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    gap: 12px !important;
+  }
+
+  .notifications-toolbar-actions {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .notification-total {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+
+  .notification-refresh-btn,
+  .notification-mark-all-btn {
+    flex: 0 0 auto;
+    width: fit-content;
+    max-width: 100%;
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+
+  /* Compact 3-column summary strip on mobile */
+  .notifications-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8px !important;
+    margin-bottom: 14px !important;
+  }
+
+  .notification-summary-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 8px !important;
+    padding: 11px 10px !important;
+    border-radius: 11px !important;
+  }
+
+  .summary-icon {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 8px !important;
+  }
+
+  .notification-summary-card strong {
+    font-size: 17px !important;
+  }
+
+  .notification-summary-card div span {
+    font-size: 10px !important;
+    line-height: 1.25;
+  }
+
+  /* Notification cards list on mobile */
+  .notifications-list-container {
+    background: transparent !important;
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  .notifications-list-heading {
+    border-radius: 12px 12px 0 0;
+    border: 1px solid var(--border);
+    padding: 12px 14px !important;
+  }
+
+  .notifications-page-list {
+    gap: 10px;
+    padding-top: 10px;
+    background: transparent !important;
+  }
+
+  .notifications-page-item {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    padding: 13px 13px 11px !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 12px !important;
+    background: var(--surface) !important;
+    box-shadow: 0 2px 6px rgba(30, 50, 36, 0.04);
+  }
+
+  .notifications-page-item.unread {
+    background: #E9F0E8 !important;
+    border-left: 3px solid var(--primary, #456B52) !important;
+  }
+
+  :root[data-theme="dark"] .notifications-page-item {
+    background: var(--surface) !important;
+  }
+
+  :root[data-theme="dark"] .notifications-page-item.unread {
+    background: #48574B !important;
+    border-left: 3px solid #A8C9AE !important;
+  }
+
+  .notifications-page-content {
+    align-items: flex-start !important;
+    gap: 11px !important;
+  }
+
+  .notifications-page-icon {
+    width: 38px !important;
+    height: 38px !important;
+    border-radius: 10px !important;
+  }
+
+  .notifications-page-text strong {
+    font-size: 13px !important;
+    line-height: 1.35;
+  }
+
+  .notifications-page-text > span:not(.notifications-page-title-row):not(.notifications-page-meta) {
+    font-size: 12px !important;
+    line-height: 1.45;
+  }
+
+  .notifications-page-actions {
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 8px !important;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+
+  .notifications-page-actions button {
+    min-height: 34px;
+    padding: 6px 10px !important;
+    border-radius: 8px !important;
+    background: var(--surface-soft, #F8FAF8) !important;
+    border: 1px solid var(--border) !important;
+    font-size: 11px !important;
+    font-weight: 600;
+  }
+
+  .notifications-page-actions button span {
+    display: inline !important;
+  }
+
+  :root[data-theme="dark"] .notifications-page-actions button {
+    background: #3B483F !important;
+    border-color: var(--border) !important;
+  }
+
+  .notifications-page-empty {
+    min-height: 220px !important;
+    padding: 32px 16px !important;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
 }

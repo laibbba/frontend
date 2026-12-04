@@ -1,5 +1,5 @@
 
-import { Sun, MoonStar, Bell } from "lucide-react";
+import { Menu, Sun, MoonStar, Bell } from "lucide-react";
 import { useEffect, useState, useRef } from "react";
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
@@ -40,10 +40,7 @@ function DashboardLayout({ role }) {
   // Close notification panel when clicking outside
   useEffect(() => {
     const handleOutsideClick = (event) => {
-      if (
-        notificationRef.current &&
-        !notificationRef.current.contains(event.target)
-      ) {
+      if (!event.target.closest(".notification-wrapper")) {
         setNotificationsOpen(false);
       }
     };
@@ -291,7 +288,7 @@ function DashboardLayout({ role }) {
 
   return (
     <div className="admin-dashboard">
-      <header className="mobile-topbar">
+      <header className="mobile-topbar topbar-bg">
         <div className="mobile-topbar-left">
           <button
             type="button"
@@ -300,8 +297,14 @@ function DashboardLayout({ role }) {
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
           >
-            ☰
+            <Menu size={21} strokeWidth={2} aria-hidden="true" />
           </button>
+        </div>
+
+        <span className="mobile-topbar-title">Invoice System</span>
+
+        <div className="mobile-topbar-right">
+          <NotificationBell />
 
           <button
             type="button"
@@ -319,10 +322,6 @@ function DashboardLayout({ role }) {
             )}
           </button>
         </div>
-
-        <span>Invoice System</span>
-
-        <NotificationBell />
       </header>
 
       {menuOpen && (

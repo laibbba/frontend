@@ -146,30 +146,30 @@ function PaymentHistory() {
 
                 return (
                   <tr key={payment._id}>
-                    <td>
+                    <td data-label="Payment / Proof ID">
                       {payment.isProofOnly
                         ? "Proof Submission"
                         : payment._id}
                     </td>
 
-                    <td>
+                    <td data-label="Invoice No.">
                       {payment.invoice?.invoiceNumber || "N/A"}
                     </td>
 
-                    <td>
+                    <td data-label="Payment Amount">
                       PKR{" "}
                       {Number(
                         payment.amountReceived
                       ).toLocaleString()}
                     </td>
 
-                    <td>
+                    <td data-label="Payment Date">
                       {formatDate(payment.paymentDate)}
                     </td>
 
-                    <td>{payment.paymentMethod}</td>
+                    <td data-label="Payment Method">{payment.paymentMethod}</td>
 
-                    <td>
+                    <td data-label="Payment Status">
                       <span
                         className={`status ${
                           paymentStatus === "Paid"
@@ -183,7 +183,7 @@ function PaymentHistory() {
                       </span>
                     </td>
 
-                    <td>
+                    <td data-label="Proof Status">
                       <span
                         className={`status ${
                           payment.proofStatus === "Approved"
@@ -197,7 +197,7 @@ function PaymentHistory() {
                       </span>
                     </td>
 
-                    <td>
+                    <td data-label="Action">
                       {(payment.isProofOnly ||
                         payment.relatedProof) && (
                         <button

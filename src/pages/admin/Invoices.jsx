@@ -814,8 +814,8 @@ function Invoices() {
           </div>
 
           {/* INVOICES TABLE */}
-          <div className="invoice-table-container">
-            <table className="invoice-table">
+          <div className="invoice-table-container admin-invoices-container">
+            <table className="invoice-table admin-invoices-table">
               <thead>
                 <tr>
                   <th>Invoice No.</th>
@@ -846,13 +846,13 @@ function Invoices() {
 
                   return (
                     <tr key={invoice.backendId}>
-                      <td>{invoice.id}</td>
-                      <td>{invoice.month || "—"}</td>
-                      <td>{formatDate(invoice.date)}</td>
-                      <td>{formatDate(invoice.dueDate)}</td>
-                      <td>{formatPKR(invoice.amount)}</td>
+                      <td data-label="Invoice No.">{invoice.id}</td>
+                      <td data-label="Billing Month">{invoice.month || "—"}</td>
+                      <td data-label="Invoice Date">{formatDate(invoice.date)}</td>
+                      <td data-label="Due Date">{formatDate(invoice.dueDate)}</td>
+                      <td data-label="Amount">{formatPKR(invoice.amount)}</td>
 
-                      <td>
+                      <td data-label="Payment Status">
                         <span
                           className={`status ${paymentStatus
                             .toLowerCase()
@@ -862,7 +862,7 @@ function Invoices() {
                         </span>
                       </td>
 
-                      <td>
+                      <td data-label="Delivery Status">
                         <span
                           className={`status ${
                             invoice.deliveryStatus?.toLowerCase() || "draft"
@@ -873,7 +873,7 @@ function Invoices() {
                       </td>
 
                       {/* THREE DOT ACTION MENU */}
-                      <td className="invoice-actions">
+                      <td data-label="Actions" className="invoice-actions">
                         {renderInvoiceMenu(invoice)}
                       </td>
                     </tr>

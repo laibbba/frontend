@@ -32,7 +32,7 @@ html {
 body {
   font-family: "Segoe UI", Arial, sans-serif;
   background: #f4f6f9;
-  color: #202938;
+  color: #35483A;
   overflow-x: hidden;
 }
 
@@ -304,8 +304,8 @@ video {
 .app-sidebar {
   width: 240px;
   min-height: 100vh;
-  background: #202938;
-  color: #fff;
+  background: #DCE5DC;
+  color: #35483A;
   padding: 30px 20px;
   display: flex;
   flex-direction: column;
@@ -329,7 +329,7 @@ video {
   flex: 1;
 }
 .app-sidebar nav a {
-  color: #cbd5e1;
+  color: #35483A;
   text-decoration: none;
   padding: 13px;
   border-radius: 6px;
@@ -339,8 +339,8 @@ video {
 
 .app-sidebar nav a:hover,
 .app-sidebar nav a.active {
-  background: #354256;
-  color: #fff;
+  background: #B9CCB8;
+  color: #293C2E;
 }
 .sidebar-head {
   display: flex;
@@ -396,8 +396,7 @@ video {
   color: #35483A;
 }
 .mobile-topbar,
-.sidebar-overlay,
-.sidebar-close {
+.sidebar-overlay {
   display: none;
 }
 
@@ -457,7 +456,7 @@ video {
 .admin-header .login-submit {
   width: auto;
   padding: 12px 20px;
-  background: #202938;
+  background: var(--primary, #456B52);
   color: #fff;
   border: 0;
   border-radius: 6px;
@@ -466,7 +465,7 @@ video {
 
 .admin-header button:hover,
 .admin-header .login-submit:hover {
-  background: #354256;
+  background: var(--primary-hover, #355E48);
 }
 
 /* ===================================
@@ -512,7 +511,7 @@ video {
 .stat-card h2 {
   font-size: clamp(21px, 2vw, 27px);
   line-height: 1.25;
-  color: #033452;
+  color: var(--text-main, #35483A);
   overflow-wrap: anywhere;
   font-weight: 700;
 }
@@ -850,22 +849,25 @@ video {
 }
 
 .action-button:hover {
-  background: #202938;
+  background: var(--primary-hover, #355E48);
   color: #fff;
-  border-color: #202938;
+  border-color: var(--primary-hover, #355E48);
 }
 
 /* ===================================
    ADMIN INVOICES AND CUSTOMERS
 =================================== */
 
-.invoice-actions {
+/* Action-button row used on some pages.
+   Scoped with :not(td) so it never affects the Admin Invoices
+   table cell (<td class="invoice-actions">), which has its own rules. */
+.invoice-actions:not(td) {
   display: flex;
   justify-content: flex-end;
   margin-bottom: 20px;
 }
 
-.invoice-actions .login-submit {
+.invoice-actions:not(td) .login-submit {
   width: auto;
   min-width: 160px;
   height: 44px;
@@ -1239,7 +1241,7 @@ video {
 
 .customer-profile-card .profile-heading h2 {
   font-size: 20px;
-  color: #202938;
+  color: var(--text-main, #35483A);
   margin: 0 0 7px;
   overflow-wrap: anywhere;
 }
@@ -1339,7 +1341,7 @@ video {
 }
 
 .inv-toolbar button {
-  background: #033452;
+  background: var(--primary, #526D58);
   color: #fff;
   border: 0;
   padding: 11px 18px;
@@ -1349,7 +1351,7 @@ video {
 }
 
 .inv-toolbar button:hover {
-  background: #064968;
+  background: var(--primary-hover, #435B49);
 }
 
 .inv-viewport {
@@ -1381,12 +1383,17 @@ video {
   background-color: #fff;
   background-size: 100% 100%;
   background-repeat: no-repeat;
-  color: #111;
+  color: #000;
   font: 12px/1.35 Arial, sans-serif;
   overflow: hidden;
   box-sizing: border-box;
   -webkit-print-color-adjust: exact;
   print-color-adjust: exact;
+
+  /* INVOICE TEMPLATE COLORS — matched to the reference template */
+  --invoice-navy: #00334F;        /* "INVOICE" block + table header background */
+  --invoice-title-text: #FFFFFF;  /* "INVOICE" title, invoice no. and dates */
+  --invoice-accent-text: #00334F; /* Grand Total + Bank Details headings */
 }
 
 .inv-top {
@@ -1399,7 +1406,7 @@ video {
 }
 
 .inv-party {
-  border: 1px solid #111;
+  border: 1px solid #000;
   background: #fff;
   padding: 1.5mm 2.5mm;
   overflow: hidden;
@@ -1415,15 +1422,20 @@ video {
   width: 72.3mm;
 }
 
+.inv-party b {
+  font-size: 13.27px; /* 9.95pt — reference template */
+  line-height: 1.2;
+}
+
 .inv-party p {
   margin: 1.5mm 0 0;
-  font-size: 11.5px;
+  font-size: 13.27px; /* 9.95pt — reference template */
 }
 
 .inv-title {
   width: 58.3mm;
-  background: #033452;
-  color: #fff;
+  background: var(--invoice-navy); /* Reference template: dark navy block */
+  color: var(--invoice-title-text);
   text-align: right;
   padding: 0 4mm;
   display: flex;
@@ -1434,15 +1446,15 @@ video {
 
 .inv-title h2 {
   margin: 0 0 4mm;
-  font-size: 30px;
+  font-size: 29.3px;
   line-height: 1;
-  color: #ffffff !important;
+  color: var(--invoice-title-text) !important;
 }
 
 .inv-title p {
   margin: 1mm 0;
   font-weight: 700;
-  font-size: 12px;
+  font-size: 13.27px; /* 9.95pt — reference template */
 }
 
 .inv-table {
@@ -1452,24 +1464,25 @@ video {
   width: 177.4mm;
   table-layout: fixed;
   border-collapse: collapse;
-  border: 1px solid #111;
+  border: 1px solid #000;
   background: #fff;
+  font-family: Calibri, "Segoe UI", Candara, Arial, sans-serif;
 }
 
 .inv-table th {
-  background: #033452;
-  color: #fff;
+  background: var(--invoice-navy); /* Reference template: dark navy header */
+  color: var(--invoice-title-text);
   height: 5.8mm;
   padding: 0 2mm;
   text-align: left;
-  font-size: 13px;
+  font-size: 16px;
 }
 
 .inv-table td {
   height: 5.6mm;
   padding: 0 2mm;
-  border: 1px solid #111;
-  font-size: 12.5px;
+  border: 1px solid #000;
+  font-size: 14.73px; /* 11.05pt — reference template */
 }
 
 .inv-table .c { text-align: center; }
@@ -1477,7 +1490,7 @@ video {
 
 .inv-table .navy,
 .inv-bank .navy {
-  color: #526D58;
+  color: var(--invoice-accent-text);
   font-weight: 700;
 }
 
@@ -1485,7 +1498,8 @@ video {
   position: absolute;
   left: 17.4mm;
   top: 178mm;
-  font-size: 12.5px;
+  font-family: Calibri, "Segoe UI", Candara, Arial, sans-serif;
+  font-size: 14.73px; /* 11.05pt — reference template */
 }
 
 .inv-bank p {
@@ -1497,7 +1511,8 @@ video {
   left: 29.8mm;
   top: 262mm;
   margin: 0;
-  font-size: 11.5px;
+  font-family: Calibri, "Segoe UI", Candara, Arial, sans-serif;
+  font-size: 13.27px; /* 9.95pt — reference template */
 }
 
 .invoice-template-modal {
@@ -1530,7 +1545,7 @@ video {
    RESPONSIVE TABLES - MOBILE CARDS
 =================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
   .invoice-table-container {
     margin-top: 16px;
     background: transparent;
@@ -1600,17 +1615,24 @@ video {
     content: none;
   }
 
+  .invoice-table td.invoice-empty::before {
+    display: none;
+  }
+
   .invoice-table td[data-label="Actions"],
   .invoice-table td[data-label="Action"] {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding-top: 14px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 10px;
+    padding-top: 12px;
   }
 
   .invoice-table td[data-label="Actions"]::before,
   .invoice-table td[data-label="Action"]::before {
-    display: none;
+    display: block;
+    color: #526D58;
+    font-weight: 700;
   }
 
   .invoice-table td[data-label="Actions"] .action-button,
@@ -1750,11 +1772,11 @@ video {
     align-items: stretch;
   }
 
-  .invoice-actions {
+  .invoice-actions:not(td) {
     justify-content: stretch;
   }
 
-  .invoice-actions .login-submit {
+  .invoice-actions:not(td) .login-submit {
     width: fit-content;
     max-width: 100%;
     height: auto;
@@ -2444,11 +2466,11 @@ video {
 
 .invoice-items-heading h3 {
   margin: 0;
-  color: #033452;
+  color: var(--text-main, #35483A);
 }
 
 .add-invoice-row {
-  background: #033452;
+  background: var(--primary, #456B52);
   color: #fff;
   border: none;
   padding: 9px 13px;
@@ -2483,7 +2505,7 @@ video {
 .invoice-item-total strong {
   display: block;
   padding: 12px 0;
-  color: #033452;
+  color: var(--text-main, #35483A);
   font-size: 13px;
   overflow-wrap: anywhere;
 }
@@ -2510,9 +2532,9 @@ video {
   gap: 12px;
   margin: 20px 0;
   padding: 15px;
-  background: #eef3f7;
+  background: var(--surface-muted, #E8F0E8);
   border-radius: 6px;
-  color: #033452;
+  color: var(--text-main, #35483A);
 }
 
 .invoice-grand-total strong {
@@ -2605,28 +2627,28 @@ video {
 }
 
 .app-sidebar {
-  background: #033452;
-  color: #fff;
+  background: #DCE5DC;
+  color: #35483A;
 }
 
 .app-sidebar h2 {
-  color: #fff;
+  color: #35483A;
 }
 
 .app-sidebar nav a {
-  color: #c5d6e2;
+  color: #35483A;
   border-radius: 7px;
   transition: background 0.2s, color 0.2s;
 }
 
 .app-sidebar nav a:hover {
-  background: rgba(31, 163, 163, 0.18);
-  color: #fff;
+  background: #CBD9CA;
+  color: #293C2E;
 }
 
 .app-sidebar nav a.active {
-  background: #1fa3a3;
-  color: #fff;
+  background: #B9CCB8;
+  color: #293C2E;
 }
 
 
@@ -2692,19 +2714,19 @@ video {
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
-  background: #fff;
-  border: 1px solid #e1e8ed;
+  background: var(--surface, #fff);
+  border: 1px solid var(--border, #DCE5DC);
   border-radius: 8px;
 }
 
 .inv-edit-heading h3 {
-  color: #033452;
+  color: var(--text-main, #35483A);
   font-size: 21px;
   margin-bottom: 5px;
 }
 
 .inv-edit-heading p {
-  color: #687386;
+  color: var(--text-muted, #718073);
   font-size: 13px;
 }
 
@@ -2719,7 +2741,7 @@ video {
   padding: 9px 15px;
   border: 0;
   border-radius: 5px;
-  background: #033452;
+  background: var(--primary, #456B52);
   color: #fff;
   font-size: 13px;
   font-weight: 600;
@@ -2728,16 +2750,16 @@ video {
 }
 
 .inv-edit-actions button:hover {
-  background: #064968;
+  background: var(--primary-hover, #355E48);
 }
 
 .inv-edit-actions .inv-cancel-btn {
-  background: #e9edf1;
-  color: #354052;
+  background: var(--surface-muted, #E8F0E8);
+  color: var(--text-main, #35483A);
 }
 
 .inv-edit-actions .inv-cancel-btn:hover {
-  background: #dce2e8;
+  background: var(--header-hover, #CBD9CA);
 }
 
 .inv-month-editor {
@@ -2747,36 +2769,36 @@ video {
   display: flex;
   align-items: center;
   gap: 10px;
-  color: #033452;
+  color: var(--text-main, #35483A);
   font-size: 13px;
   font-weight: 600;
 }
 
 .inv-month-editor input {
   padding: 7px 10px;
-  border: 1px solid #b8c8d3;
+  border: 1px solid var(--border, #DCE5DC);
   border-radius: 4px;
   font: inherit;
-  color: #202938;
-  background: #fff;
+  color: var(--text-main, #35483A);
+  background: var(--surface, #fff);
 }
 
 .inv-edit-control {
   width: 100%;
   min-width: 0;
   padding: 3px 5px;
-  border: 1px solid #a9c4d2;
+  border: 1px solid var(--border, #DCE5DC);
   border-radius: 3px;
-  background: #fff;
-  color: #202938;
+  background: var(--surface, #fff);
+  color: var(--text-main, #35483A);
   font: inherit;
   font-size: 12px;
   outline: none;
 }
 
 .inv-edit-control:focus {
-  border-color: #1fa3a3;
-  box-shadow: 0 0 0 2px rgba(31, 163, 163, 0.15);
+  border-color: var(--primary, #456B52);
+  box-shadow: 0 0 0 2px rgba(69, 107, 82, 0.16);
 }
 
 .inv-title .inv-edit-control {
@@ -2905,7 +2927,7 @@ video {
   align-items: center;
   gap: 12px;
   font-size: 13px;
-  color: #033452;
+  color: var(--text-main, #35483A);
   z-index: 5;
 }
 
@@ -2913,10 +2935,10 @@ video {
   width: 180px;
   height: 30px;
   padding: 5px 8px;
-  border: 1px solid #a9c4d2;
+  border: 1px solid var(--border, #DCE5DC);
   border-radius: 4px;
-  background: #fff;
-  color: #202938;
+  background: var(--surface, #fff);
+  color: var(--text-main, #35483A);
   font-size: 12px;
 }
 
@@ -2936,10 +2958,10 @@ video {
 
 .inv-add-row-btn {
   padding: 6px 12px;
-  border: 1px dashed #1fa3a3;
+  border: 1px dashed var(--primary, #456B52);
   border-radius: 4px;
-  background: #f0fafa;
-  color: #087f83;
+  background: var(--surface-muted, #E8F0E8);
+  color: var(--primary-hover, #355E48);
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -2968,18 +2990,18 @@ video {
 }
 
 .inv-save-btn {
-  background: #033452;
+  background: #456B52;
   color: #fff;
 }
 
 .inv-send-btn {
-  background: #1fa3a3;
+  background: #355E48;
   color: #fff;
 }
 
 .inv-cancel-bottom-btn {
-  background: #e9edf1;
-  color: #354052;
+  background: #E8F0E8;
+  color: #35483A;
 }
 
 .inv-bottom-actions button:hover,
@@ -3040,18 +3062,18 @@ video {
 }
 
 .inv-page .inv-save-btn {
-  background: #033452;
+  background: #456B52;
   color: #fff;
 }
 
 .inv-page .inv-send-btn {
-  background: #1fa3a3;
+  background: #355E48;
   color: #fff;
 }
 
 .inv-page .inv-cancel-bottom-btn {
-  background: #e9edf1;
-  color: #354052;
+  background: #E8F0E8;
+  color: #35483A;
 }
 
 .inv-page .inv-bottom-actions button:hover {
@@ -3074,13 +3096,13 @@ video {
 }
 
 .receipt-heading h2 {
-  color: #033452;
+  color: var(--text-main, #35483A);
   letter-spacing: 1px;
   margin-bottom: 6px;
 }
 
 .receipt-heading p {
-  color: #1fa3a3;
+  color: var(--primary, #456B52);
   font-weight: 600;
 }
 
@@ -3093,8 +3115,8 @@ video {
 
 .receipt-details-grid > div,
 .receipt-summary > div {
-  background: #f6f8fa;
-  border: 1px solid #e7edf2;
+  background: var(--surface-soft, #F8FAF8);
+  border: 1px solid var(--border, #DCE5DC);
   border-radius: 8px;
   padding: 13px;
 }
@@ -3102,14 +3124,14 @@ video {
 .receipt-details-grid span,
 .receipt-summary span {
   display: block;
-  color: #687789;
+  color: var(--text-muted, #718073);
   font-size: 13px;
   margin-bottom: 6px;
 }
 
 .receipt-details-grid strong,
 .receipt-summary strong {
-  color: #033452;
+  color: var(--text-main, #35483A);
   font-size: 14px;
 }
 
@@ -3121,7 +3143,7 @@ video {
 }
 
 .receipt-history-title {
-  color: #033452;
+  color: var(--text-main, #35483A);
   margin-bottom: 12px;
 }
 
@@ -3134,20 +3156,20 @@ video {
 .receipt-history-table td {
   padding: 11px 9px;
   text-align: left;
-  border-bottom: 1px solid #e7edf2;
+  border-bottom: 1px solid var(--border, #DCE5DC);
   font-size: 13px;
 }
 
 .receipt-history-table th {
-  background: #f6f8fa;
-  color: #033452;
+  background: var(--surface-soft, #F8FAF8);
+  color: var(--text-main, #35483A);
 }
 
 .receipt-no-payments {
-  background: #f6f8fa;
+  background: var(--surface-soft, #F8FAF8);
   padding: 14px;
   border-radius: 8px;
-  color: #687789;
+  color: var(--text-muted, #718073);
 }
 
 .receipt-footer-note {
@@ -3173,7 +3195,7 @@ video {
     width: 100% !important;
     padding: 20px !important;
     background: white !important;
-    color: #202938 !important;
+    color: #35483A !important;
   }
 
   .receipt-modal-toolbar,
@@ -3216,8 +3238,11 @@ video {
   }
 }
 
-/* INVOICE ACTION ICONS */
-.invoice-actions {
+/* Invoice action icons.
+   The table cell (<td class="invoice-actions">) is styled by the
+   table-specific rules; this generic container rule must NOT match it,
+   otherwise height:100% makes the cell overflow its mobile card. */
+.invoice-actions:not(td) {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3231,19 +3256,41 @@ video {
    FIX: CUSTOMER MY INVOICES TABLE (10 COLUMNS)
 =================================== */
 
+.my-invoices-container {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 .my-invoices-table {
-  width: max-content;
-  min-width: 1250px;
+  width: 100%;
+  min-width: 0;
   table-layout: auto;
 }
 
-.my-invoices-table th,
+.my-invoices-table th {
+  padding: 11px 7px;
+  white-space: normal;
+  font-size: 11px;
+  line-height: 1.3;
+  vertical-align: middle;
+}
+
 .my-invoices-table td {
-  padding: 14px 12px;
+  padding: 12px 7px;
   white-space: nowrap;
   overflow-wrap: normal;
   word-break: normal;
   vertical-align: middle;
+  font-size: 12.5px;
+}
+
+.my-invoices-table .status {
+  white-space: nowrap !important;
+}
+
+.my-invoices-table .my-invoice-icon-actions {
+  flex-wrap: nowrap !important;
+  gap: 5px !important;
 }
 
 .my-invoices-table th {
@@ -3407,12 +3454,12 @@ video {
 /* FIX: INVOICE DATE AND DUE DATE ALIGNMENT */
 
 .inv-title {
-  padding: 0 2mm;
+  padding: 0 1mm; /* reference template: text sits close to the block edge */
 }
 
 .inv-title h2 {
   margin-bottom: 2.5mm;
-  font-size: 27px;
+  font-size: 29.3px;
 }
 
 .inv-title .inv-date-field,
@@ -3423,7 +3470,7 @@ video {
   flex-wrap: nowrap;
   gap: 3px;
   white-space: nowrap;
-  font-size: 11px;
+  font-size: 13.27px; /* 9.95pt — reference template */
 }
 
 .inv-title .inv-date-field .inv-edit-control,
@@ -3432,12 +3479,12 @@ video {
   width: 31mm;
   min-width: 0;
   padding: 3px 2px;
-  font-size: 10px;
+  font-size: 11px;
 }
 
 .inv-title .inv-number-field .inv-edit-control {
   width: 27mm;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 /* ===================================
@@ -3454,7 +3501,7 @@ video {
 .customer-recent-invoices h2 {
   font-size: 20px;
   font-weight: 700;
-  color: #033452;
+  color: var(--text-main, #35483A);
   margin-bottom: 16px;
 }
 
@@ -3657,13 +3704,13 @@ video {
 }
 
 .app-sidebar nav a.active {
-  background: #1d7182;
-  color: #fff;
+  background: #B9CCB8;
+  color: #293C2E;
 }
 
 .app-sidebar nav a:hover:not(.active) {
-  background: rgba(255, 255, 255, 0.09);
-  color: #fff;
+  background: #CBD9CA;
+  color: #293C2E;
 }
 
 @media (max-width: 900px) {
@@ -4685,10 +4732,10 @@ body,
 }
 
 /* =========================================================
-   MY INVOICES - MOBILE CARD LAYOUT
+   MY INVOICES - MOBILE & TABLET CARD LAYOUT (<= 900px)
    ========================================================= */
 
-@media (max-width: 768px) {
+@media (max-width: 1200px) {
   .my-invoices-container {
     width: 100%;
     overflow: visible !important;
@@ -4785,8 +4832,12 @@ body,
   }
 
   .my-invoices-table .my-invoice-icon-actions {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
     justify-content: flex-end !important;
-    gap: 8px !important;
+    gap: 6px !important;
+    margin-left: auto;
   }
 
   :root[data-theme="dark"] .my-invoices-table tbody tr {
@@ -5096,7 +5147,7 @@ body {
     display: flex !important;
     align-items: center !important;
     justify-content: flex-end !important;
-    gap: 6px !important;
+    gap: 8px !important;
     flex-shrink: 0 !important;
   }
 
@@ -6916,8 +6967,10 @@ body {
     right: 0 !important;
     margin: 0 auto !important;
     width: 210mm !important;
-    height: 297mm !important;
-    zoom: 1 !important;
+    height: 296mm !important;
+    max-height: 296mm !important;
+    overflow: hidden !important;
+    zoom: 0.98 !important;
     break-inside: avoid !important;
     page-break-after: avoid !important;
   }
@@ -7603,6 +7656,7 @@ body {
   letter-spacing: 0.4px;
   text-transform: uppercase;
   text-align: left;
+  white-space: nowrap;
 }
 
 .customers-table tbody tr:last-child td {
@@ -7779,8 +7833,8 @@ body {
   box-shadow: none;
 }
 
-/* Tablet and mobile customer cards */
-@media (max-width: 900px) {
+/* Mobile & Tablet (<= 1200px): show responsive cards, hide desktop table */
+@media (max-width: 1200px) {
   .customers-desktop-view {
     display: none;
   }
@@ -7879,17 +7933,21 @@ body {
   }
 
   .customer-mobile-details {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 13px 0;
-  }
-
-  .customer-mobile-details {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: 1fr;
     gap: 8px;
     margin-top: 12px;
+  }
+
+  @media (min-width: 768px) {
+    .customer-mobile-details {
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .customer-mobile-detail:last-child {
+      grid-column: 1 / -1;
+    }
   }
 
   .customer-mobile-detail {
@@ -7971,18 +8029,21 @@ body {
 
 /* Balanced 6-column widths for Desktop Customers table */
 .customers-table th:nth-child(1),
-.customers-table td:nth-child(1) { width: 18%; }
+.customers-table td:nth-child(1) { width: 17%; }
 .customers-table th:nth-child(2),
 .customers-table td:nth-child(2) { width: 24%; }
 .customers-table th:nth-child(3),
 .customers-table td:nth-child(3) {
-  width: 16%;
+  width: 15%;
   white-space: nowrap;
 }
 .customers-table th:nth-child(4),
 .customers-table td:nth-child(4) { width: 22%; }
 .customers-table th:nth-child(5),
-.customers-table td:nth-child(5) { width: 11%; }
+.customers-table td:nth-child(5) {
+  width: 13%;
+  white-space: nowrap;
+}
 .customers-table th:nth-child(6),
 .customers-table td:nth-child(6) { width: 9%; }
 
@@ -8625,10 +8686,10 @@ body {
     padding: 24px 20px;
   }
 
-  /* Customers: 2-column card grid on tablet instead of stretched single column */
+  /* Customers: auto-fit grid on tablet so 1 card fills cleanly and 2+ cards form 2 columns */
   .customers-mobile-view {
     display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
     gap: 16px !important;
   }
 
@@ -8732,6 +8793,9 @@ body {
   /* Fix Admin Invoices three-dot action cell width & dropdown alignment on mobile cards */
   .invoice-table td.invoice-actions {
     width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
     display: flex !important;
     align-items: center !important;
     justify-content: space-between !important;
@@ -9111,5 +9175,808 @@ body {
     padding: 32px 16px !important;
     border: 1px solid var(--border);
     border-radius: 12px;
+  }
+}
+
+/* =========================================================
+   INVOICE TEMPLATE — WHITE "INVOICE" TITLE / INVOICE NUMBER
+   The global light-mode heading rule (:root:not([data-theme="dark"]) h2)
+   was forcing the template heading to gray. These rules keep the
+   "INVOICE" title and the "Invoice #" label/text white in both themes.
+   ========================================================= */
+.inv-title,
+.inv-title h2,
+.inv-title p,
+.inv-title .inv-number-field,
+:root:not([data-theme="dark"]) .inv-title,
+:root:not([data-theme="dark"]) .inv-title h2,
+:root:not([data-theme="dark"]) .inv-title p,
+:root:not([data-theme="dark"]) .inv-title .inv-number-field,
+:root[data-theme="dark"] .inv-title,
+:root[data-theme="dark"] .inv-title h2,
+:root[data-theme="dark"] .inv-title p,
+:root[data-theme="dark"] .inv-title .inv-number-field {
+  color: #ffffff !important;
+}
+
+.inv-title .inv-edit-control {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff;
+}
+
+.inv-title .inv-edit-control::placeholder {
+  color: rgba(255, 255, 255, 0.78) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, 0.78);
+  opacity: 1;
+}
+
+/* =========================================================
+   ADMIN INVOICES TABLE — RESPONSIVE LAYOUT
+   Tablet (701px–1180px): real table with compact, balanced columns
+   so every column (including Actions) stays visible.
+   Phone (<= 700px): card layout with labelled rows.
+   ========================================================= */
+@media (max-width: 700px) {
+  .admin-invoices-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .admin-invoices-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: auto !important;
+    border: 0 !important;
+    background: transparent !important;
+  }
+
+  .admin-invoices-table thead {
+    display: none !important;
+  }
+
+  .admin-invoices-table tbody {
+    display: grid !important;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .admin-invoices-table tbody tr {
+    display: block !important;
+    width: 100%;
+    min-width: 0;
+    margin: 0 !important;
+    padding: 6px 16px;
+    background: var(--surface, #ffffff) !important;
+    border: 1px solid var(--border, #e8ebf0) !important;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(30, 50, 36, 0.06);
+    box-sizing: border-box;
+  }
+
+  .admin-invoices-table tbody td {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 10px 0 !important;
+    border-bottom: 1px solid var(--border, #e8ebf0) !important;
+    background: transparent !important;
+    color: var(--text-main, #35483A) !important;
+    font-size: 13.5px !important;
+    line-height: 1.4;
+    text-align: right;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    box-sizing: border-box;
+  }
+
+  .admin-invoices-table tbody td:last-child {
+    border-bottom: 0 !important;
+  }
+
+  .admin-invoices-table tbody td::before {
+    content: attr(data-label);
+    flex: 0 0 44%;
+    max-width: 44%;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+    line-height: 1.3;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: normal;
+    color: var(--text-muted, #526D58) !important;
+    opacity: 1 !important;
+  }
+
+  .admin-invoices-table td.invoice-actions {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 10px 0 6px !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow: visible !important;
+  }
+
+  .admin-invoices-table td.invoice-actions::before {
+    content: attr(data-label) !important;
+    display: block !important;
+  }
+
+  .admin-invoices-table td.invoice-actions .invoice-actions-menu {
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  /* Keep badges and long values inside the card */
+  .admin-invoices-table tbody td .status {
+    max-width: 56%;
+    white-space: normal;
+    text-align: right;
+  }
+
+  .admin-invoices-table tbody td.empty-cell,
+  .admin-invoices-table tbody td.invoice-empty {
+    display: block !important;
+    grid-column: 1 / -1;
+    padding: 24px 12px !important;
+    text-align: center !important;
+    border-bottom: 0 !important;
+  }
+
+  .admin-invoices-table tbody td.empty-cell::before,
+  .admin-invoices-table tbody td.invoice-empty::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  /* Dropdown stays inside the viewport */
+  .admin-invoices-table .invoice-actions-dropdown {
+    right: 0 !important;
+    left: auto !important;
+    max-width: calc(100vw - 48px);
+  }
+}
+
+/* Tablet (701px–1180px): keep the real invoice table.
+   Compact spacing + proportional widths keep every column visible. */
+@media (min-width: 701px) and (max-width: 1180px) {
+  .admin-invoices-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  .admin-invoices-table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+  }
+
+  .admin-invoices-table thead {
+    display: table-header-group !important;
+  }
+
+  .admin-invoices-table tbody {
+    display: table-row-group !important;
+  }
+
+  .admin-invoices-table tr {
+    display: table-row !important;
+  }
+
+  /* Reset card styles inherited from the generic <=900px table rules */
+  .admin-invoices-table tbody tr {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+
+  .admin-invoices-table tbody td::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .admin-invoices-table th,
+  .admin-invoices-table td {
+    display: table-cell !important;
+    padding: 9px 5px !important;
+    font-size: 11.5px;
+    line-height: 1.35;
+    vertical-align: middle;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    text-align: left;
+  }
+
+  .admin-invoices-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: uppercase;
+  }
+
+  /* Balanced column proportions for the 8 invoice columns */
+  .admin-invoices-table th:nth-child(1),
+  .admin-invoices-table td:nth-child(1) { width: 13%; }
+  .admin-invoices-table th:nth-child(2),
+  .admin-invoices-table td:nth-child(2) { width: 13%; }
+  .admin-invoices-table th:nth-child(3),
+  .admin-invoices-table td:nth-child(3) { width: 12%; }
+  .admin-invoices-table th:nth-child(4),
+  .admin-invoices-table td:nth-child(4) { width: 12%; }
+  .admin-invoices-table th:nth-child(5),
+  .admin-invoices-table td:nth-child(5) { width: 12%; }
+  .admin-invoices-table th:nth-child(6),
+  .admin-invoices-table td:nth-child(6) { width: 14%; }
+  .admin-invoices-table th:nth-child(7),
+  .admin-invoices-table td:nth-child(7) { width: 14%; }
+  .admin-invoices-table th:nth-child(8),
+  .admin-invoices-table td:nth-child(8) { width: 10%; }
+
+  .admin-invoices-table td.invoice-actions {
+    display: table-cell !important;
+    width: 10% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 9px 4px !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+  }
+
+  .admin-invoices-table td.invoice-actions::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .admin-invoices-table .invoice-actions-menu {
+    display: inline-flex;
+    margin: 0 auto;
+  }
+
+  .admin-invoices-table .status {
+    display: inline-block;
+    max-width: 100%;
+    padding: 4px 6px;
+    font-size: 10px;
+    line-height: 1.25;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+}
+
+/* Full desktop table: balanced column proportions. */
+@media (min-width: 1181px) {
+  .admin-invoices-table {
+    width: 100% !important;
+    table-layout: fixed;
+  }
+
+  .admin-invoices-table th:nth-child(1),
+  .admin-invoices-table td:nth-child(1) { width: 12%; }
+  .admin-invoices-table th:nth-child(2),
+  .admin-invoices-table td:nth-child(2) { width: 13%; }
+  .admin-invoices-table th:nth-child(3),
+  .admin-invoices-table td:nth-child(3) { width: 12%; }
+  .admin-invoices-table th:nth-child(4),
+  .admin-invoices-table td:nth-child(4) { width: 12%; }
+  .admin-invoices-table th:nth-child(5),
+  .admin-invoices-table td:nth-child(5) { width: 12%; }
+  .admin-invoices-table th:nth-child(6),
+  .admin-invoices-table td:nth-child(6) { width: 14%; }
+  .admin-invoices-table th:nth-child(7),
+  .admin-invoices-table td:nth-child(7) { width: 14%; }
+  .admin-invoices-table th:nth-child(8),
+  .admin-invoices-table td:nth-child(8) { width: 11%; }
+
+  .admin-invoices-table th,
+  .admin-invoices-table td {
+    padding: 15px 12px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .admin-invoices-table .status {
+    white-space: normal;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* =========================================================
+   INVOICE TEMPLATE — EXACT REFERENCE MATCH
+   Fonts and colours copied from the reference template.
+   Update the three variables on .inv-page to recolour the
+   invoice header, table header and Grand Total / Bank Details.
+   These rules use !important because the app theme (light/dark)
+   otherwise re-colours headings and text inside the template.
+   ========================================================= */
+.inv-page .inv-title {
+  background: var(--invoice-navy) !important;
+}
+
+.inv-page .inv-title h2,
+.inv-page .inv-title p,
+.inv-page .inv-title .inv-number-field,
+.inv-page .inv-title .inv-date-field,
+.inv-page .inv-title .inv-due-date {
+  color: var(--invoice-title-text) !important;
+}
+
+/* Reference template uses Arial for the party blocks and title */
+.inv-page .inv-party,
+.inv-page .inv-party b,
+.inv-page .inv-party p,
+.inv-page .inv-title {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Reference template uses Calibri for the table, bank details and note */
+.inv-page .inv-table,
+.inv-page .inv-table th,
+.inv-page .inv-table td,
+.inv-page .inv-bank,
+.inv-page .inv-bank p,
+.inv-page .inv-note {
+  font-family: Calibri, "Segoe UI", Candara, Arial, sans-serif;
+}
+
+.inv-page .inv-table td {
+  color: #000000 !important;
+}
+
+.inv-page .inv-table th {
+  background: var(--invoice-navy) !important;
+  color: var(--invoice-title-text) !important;
+  font-weight: 700 !important;
+}
+
+.inv-page .inv-table .navy,
+.inv-page .inv-bank .navy {
+  color: var(--invoice-accent-text) !important;
+  font-weight: 700 !important;
+}
+
+/* =========================================================
+   INVOICE TEMPLATE — KEEP THE ITEM TABLE AS A REAL TABLE
+   The invoice columns (#, Description, Price, Total) must always
+   render as table cells on screen, on mobile and in print.
+   This guard stops any generic responsive-table rule from turning
+   the invoice table into stacked blocks.
+   ========================================================= */
+.inv-page .inv-table {
+  display: table !important;
+  width: 177.4mm !important;
+  table-layout: fixed !important;
+  border-collapse: collapse !important;
+}
+
+.inv-page .inv-table thead {
+  display: table-header-group !important;
+}
+
+.inv-page .inv-table tbody {
+  display: table-row-group !important;
+}
+
+.inv-page .inv-table tr {
+  display: table-row !important;
+}
+
+.inv-page .inv-table th,
+.inv-page .inv-table td {
+  display: table-cell !important;
+  vertical-align: middle;
+}
+
+/* Balanced widths for the four invoice columns */
+.inv-page .inv-table th:nth-child(1) { width: 9.47%; }
+.inv-page .inv-table th:nth-child(2) { width: 53.61%; }
+.inv-page .inv-table th:nth-child(3) { width: 18.15%; }
+.inv-page .inv-table th:nth-child(4) { width: 18.77%; }
+
+.inv-page .inv-table td:nth-child(2) {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.inv-page .inv-table td:nth-child(1),
+.inv-page .inv-table td:nth-child(3),
+.inv-page .inv-table td:nth-child(4) {
+  white-space: nowrap;
+}
+
+/* =========================================================
+   SITE-WIDE TABLE BALANCE
+   Consistent cell spacing and proportional columns so no single
+   column becomes disproportionately wide or narrow.
+   Mobile card layouts are intentionally left untouched.
+   ========================================================= */
+
+/* Shared spacing for desktop/tablet real tables */
+@media (min-width: 901px) {
+  .payment-table th,
+  .payment-table td,
+  .customer-payment-table th,
+  .customer-payment-table td,
+  .customers-table th,
+  .customers-table td {
+    padding: 14px 14px;
+    vertical-align: middle;
+  }
+}
+
+@media (min-width: 769px) {
+  .my-invoices-table th,
+  .my-invoices-table td,
+  .activity-table th,
+  .activity-table td {
+    padding: 14px 12px;
+    vertical-align: middle;
+  }
+}
+
+/* Admin Payments — 6 balanced columns */
+@media (min-width: 901px) {
+  .payment-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .payment-table th,
+  .payment-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .payment-table th:nth-child(1),
+  .payment-table td:nth-child(1) { width: 16%; }
+  .payment-table th:nth-child(2),
+  .payment-table td:nth-child(2) { width: 20%; }
+  .payment-table th:nth-child(3),
+  .payment-table td:nth-child(3) { width: 14%; }
+  .payment-table th:nth-child(4),
+  .payment-table td:nth-child(4) { width: 14%; }
+  .payment-table th:nth-child(5),
+  .payment-table td:nth-child(5) { width: 16%; }
+  .payment-table th:nth-child(6),
+  .payment-table td:nth-child(6) { width: 20%; }
+}
+
+/* Customer Payment History — 8 balanced columns (Desktop only) */
+@media (min-width: 1201px) {
+  .customer-payment-table {
+    width: 100%;
+    min-width: 1080px;
+    table-layout: auto;
+  }
+
+  .customer-payment-table th,
+  .customer-payment-table td {
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  .customer-payment-table th:nth-child(1),
+  .customer-payment-table td:nth-child(1) { min-width: 180px; }
+  .customer-payment-table th:nth-child(2),
+  .customer-payment-table td:nth-child(2) { min-width: 105px; }
+  .customer-payment-table th:nth-child(3),
+  .customer-payment-table td:nth-child(3) { min-width: 135px; }
+  .customer-payment-table th:nth-child(4),
+  .customer-payment-table td:nth-child(4) { min-width: 125px; }
+  .customer-payment-table th:nth-child(5),
+  .customer-payment-table td:nth-child(5) { min-width: 145px; }
+  .customer-payment-table th:nth-child(6),
+  .customer-payment-table td:nth-child(6) { min-width: 130px; }
+  .customer-payment-table th:nth-child(7),
+  .customer-payment-table td:nth-child(7) { min-width: 130px; }
+  .customer-payment-table th:nth-child(8),
+  .customer-payment-table td:nth-child(8) { min-width: 130px; }
+}
+
+/* My Invoices — 10 balanced columns (Desktop only) */
+@media (min-width: 1201px) {
+  .my-invoices-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .my-invoices-table {
+    width: 100%;
+    min-width: 1270px;
+    table-layout: auto;
+  }
+
+  .my-invoices-table th,
+  .my-invoices-table td {
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-size: 13.5px;
+    vertical-align: middle;
+  }
+
+  .my-invoices-table .my-invoice-icon-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .my-invoices-table .my-invoice-icon-button {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+    flex: 0 0 38px;
+  }
+
+  .my-invoices-table th:nth-child(1),
+  .my-invoices-table td:nth-child(1) { min-width: 95px; }
+  .my-invoices-table th:nth-child(2),
+  .my-invoices-table td:nth-child(2) { min-width: 130px; }
+  .my-invoices-table th:nth-child(3),
+  .my-invoices-table td:nth-child(3) { min-width: 115px; }
+  .my-invoices-table th:nth-child(4),
+  .my-invoices-table td:nth-child(4) { min-width: 115px; }
+  .my-invoices-table th:nth-child(5),
+  .my-invoices-table td:nth-child(5) { min-width: 125px; }
+  .my-invoices-table th:nth-child(6),
+  .my-invoices-table td:nth-child(6) { min-width: 115px; }
+  .my-invoices-table th:nth-child(7),
+  .my-invoices-table td:nth-child(7) { min-width: 140px; }
+  .my-invoices-table th:nth-child(8),
+  .my-invoices-table td:nth-child(8) { min-width: 125px; }
+  .my-invoices-table th:nth-child(9),
+  .my-invoices-table td:nth-child(9) { min-width: 120px; }
+  .my-invoices-table th:nth-child(10),
+  .my-invoices-table td:nth-child(10) { min-width: 190px; }
+}
+
+/* Customers — 6 balanced columns */
+@media (min-width: 901px) {
+  .customers-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .customers-table th,
+  .customers-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .customers-table th:nth-child(1),
+  .customers-table td:nth-child(1) { width: 20%; }
+  .customers-table th:nth-child(2),
+  .customers-table td:nth-child(2) {
+    width: 22%;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .customers-table th:nth-child(3),
+  .customers-table td:nth-child(3) { width: 13%; }
+  .customers-table th:nth-child(4),
+  .customers-table td:nth-child(4) { width: 22%; }
+  .customers-table th:nth-child(5),
+  .customers-table td:nth-child(5) { width: 9%; }
+  .customers-table th:nth-child(6),
+  .customers-table td:nth-child(6) { width: 14%; }
+}
+
+/* Activity Logs — 6 balanced columns */
+@media (min-width: 769px) {
+  .activity-table {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+  }
+
+  .activity-table th,
+  .activity-table td {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .activity-table th:nth-child(1),
+  .activity-table td:nth-child(1) { width: 14%; }
+  .activity-table th:nth-child(2),
+  .activity-table td:nth-child(2) { width: 15%; }
+  .activity-table th:nth-child(3),
+  .activity-table td:nth-child(3) { width: 12%; }
+  .activity-table th:nth-child(4),
+  .activity-table td:nth-child(4) { width: 10%; }
+  .activity-table th:nth-child(5),
+  .activity-table td:nth-child(5) { width: 35%; }
+  .activity-table th:nth-child(6),
+  .activity-table td:nth-child(6) { width: 14%; }
+}
+
+/* Receipt payment history — 5 balanced columns */
+.receipt-history-table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.receipt-history-table th,
+.receipt-history-table td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  vertical-align: middle;
+}
+
+.receipt-history-table th:nth-child(1),
+.receipt-history-table td:nth-child(1) { width: 8%; }
+.receipt-history-table th:nth-child(2),
+.receipt-history-table td:nth-child(2) { width: 18%; }
+.receipt-history-table th:nth-child(3),
+.receipt-history-table td:nth-child(3) { width: 20%; }
+.receipt-history-table th:nth-child(4),
+.receipt-history-table td:nth-child(4) { width: 20%; }
+.receipt-history-table th:nth-child(5),
+.receipt-history-table td:nth-child(5) { width: 34%; }
+
+/* =========================================================
+   FINAL PRINT LAYOUT — ONE A4 SHEET
+   All earlier print blocks are reconciled here.
+   The printed invoice is pinned to the page and sized below
+   A4 height so browser/printer rounding cannot spill a blank
+   second page.
+   ========================================================= */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: 210mm !important;
+    height: 292mm !important;
+    min-height: 0 !important;
+    max-height: 292mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  .admin-dashboard,
+  .admin-main {
+    width: 210mm !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    background: #fff !important;
+  }
+
+  /* Hide the app but keep the invoice / receipt printable areas */
+  body * {
+    visibility: hidden;
+  }
+
+  .inv-page,
+  .inv-page *,
+  .receipt-print-area,
+  .receipt-print-area * {
+    visibility: visible !important;
+  }
+
+  /* Reset every invoice wrapper so nothing adds offset or pages */
+  .invoice-modal:has(.invoice-template-modal),
+  .invoice-modal-content.invoice-template-modal,
+  .inv-wrap,
+  .inv-viewport,
+  .inv-sizer,
+  .inv-scale {
+    position: static !important;
+    display: block !important;
+    width: 210mm !important;
+    max-width: none !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: visible !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+
+  .inv-toolbar,
+  .inv-edit-toolbar,
+  .inv-edit-actions,
+  .inv-bottom-actions,
+  .inv-add-row-line,
+  .inv-month-editor,
+  .inv-remove-row,
+  .invoice-preview-heading {
+    display: none !important;
+  }
+
+  .inv-sizer,
+  .inv-scale {
+    width: 210mm !important;
+    height: 292mm !important;
+    overflow: hidden !important;
+  }
+
+  .inv-page {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 210mm !important;
+    height: 292mm !important;
+    min-height: 0 !important;
+    max-height: 292mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    transform: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  /* Payment receipts keep their own layout */
+  .receipt-print-area {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #fff !important;
+    color: #000 !important;
+    overflow: visible !important;
+    break-inside: avoid !important;
   }
 }

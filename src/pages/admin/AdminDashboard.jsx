@@ -215,19 +215,19 @@ function AdminDashboard() {
                         {summary.recentInvoices?.length > 0 ? (
                           summary.recentInvoices.map((invoice) => (
                             <tr key={invoice._id}>
-                              <td>{invoice.invoiceNumber}</td>
+                              <td data-label="Invoice No.">{invoice.invoiceNumber}</td>
 
-                              <td>
+                              <td data-label="Customer">
                                 {invoice.customer?.name || "N/A"}
                               </td>
 
-                              <td>{invoice.billingMonth}</td>
+                              <td data-label="Billing Month">{invoice.billingMonth}</td>
 
-                              <td>
+                              <td data-label="Amount">
                                 {formatAmount(invoice.totalAmount)}
                               </td>
 
-                              <td>
+                              <td data-label="Status">
                                 <span
                                   className={`status ${
                                     invoice.status === "Paid"

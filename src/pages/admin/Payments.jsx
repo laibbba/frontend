@@ -157,19 +157,19 @@ function Payments() {
             ) : (
               payments.map((payment) => (
                 <tr key={payment._id}>
-                  <td>
+                  <td data-label="Invoice No.">
                     {payment.invoice?.invoiceNumber || "—"}
                   </td>
 
-                  <td>
+                  <td data-label="Customer">
                     {payment.customer?.name || "—"}
                   </td>
 
-                  <td>{formatPKR(payment.amount)}</td>
+                  <td data-label="Amount">{formatPKR(payment.amount)}</td>
 
-                  <td>{formatDate(payment.paymentDate)}</td>
+                  <td data-label="Payment Date">{formatDate(payment.paymentDate)}</td>
 
-                  <td>
+                  <td data-label="Payment Status">
                     <span
                       className={`status ${
                         payment.status === "Approved"
@@ -184,7 +184,7 @@ function Payments() {
                   </td>
 
                   {/* PROOF DETAILS */}
-                  <td>
+                  <td data-label="Proof Details">
                     <div className="payment-proof-actions">
                       <span
                         className={`status ${

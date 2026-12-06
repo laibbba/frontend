@@ -165,13 +165,13 @@ function CustomerDashboard() {
               ) : (
                 invoices.slice(0, 5).map((invoice) => (
                   <tr key={invoice._id}>
-                    <td>{invoice.invoiceNumber}</td>
-                    <td>{invoice.billingMonth}</td>
-                    <td>{formatDate(invoice.invoiceDate)}</td>
-                    <td>
+                    <td data-label="Invoice No.">{invoice.invoiceNumber}</td>
+                    <td data-label="Billing Month">{invoice.billingMonth}</td>
+                    <td data-label="Invoice Date">{formatDate(invoice.invoiceDate)}</td>
+                    <td data-label="Amount">
                       {formatAmount(Number(invoice.totalAmount))}
                     </td>
-                    <td>
+                    <td data-label="Status">
                       <span
                         className={`status ${
                           invoice.status === "Paid"

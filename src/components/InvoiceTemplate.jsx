@@ -13,7 +13,7 @@ const COMPANY = {
     "1st Floor Sahi Plaza, Adjacent to Kings Mall, Gujranwala, 52250, Pakistan",
   bankTitle: "GROWMIFY",
   bankIban: "PK48BAHL5663008100055901",
-  bankName: " Bank AL Habi",
+  bankName: "Bank AL Habib",
 };
 
 const MONTHS = [
@@ -39,7 +39,7 @@ const toNumber = (value) =>
   Number(String(value ?? 0).replace(/[^0-9.]/g, "")) || 0;
 
 const pkr = (number) =>
-  `PKR ${Number(number || 0).toLocaleString("en-US")}`;
+  `Pkr ${Number(number || 0).toLocaleString("en-US")}`;
 
 function InvoiceTemplate({
   invoice,

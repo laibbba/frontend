@@ -7619,7 +7619,9 @@ body {
   width: 100%;
   min-width: 0;
   margin-top: 22px;
-  overflow: visible;
+  overflow-x: auto;
+  overflow-y: visible;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: 14px;
   background: var(--surface);
@@ -9648,28 +9650,30 @@ body {
 @media (min-width: 901px) {
   .payment-table {
     width: 100%;
-    table-layout: fixed;
+    min-width: 920px;
+    table-layout: auto;
   }
 
   .payment-table th,
   .payment-table td {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-size: 13.5px;
+    vertical-align: middle;
   }
 
   .payment-table th:nth-child(1),
-  .payment-table td:nth-child(1) { width: 16%; }
+  .payment-table td:nth-child(1) { min-width: 120px; }
   .payment-table th:nth-child(2),
-  .payment-table td:nth-child(2) { width: 20%; }
+  .payment-table td:nth-child(2) { min-width: 160px; }
   .payment-table th:nth-child(3),
-  .payment-table td:nth-child(3) { width: 14%; }
+  .payment-table td:nth-child(3) { min-width: 120px; }
   .payment-table th:nth-child(4),
-  .payment-table td:nth-child(4) { width: 14%; }
+  .payment-table td:nth-child(4) { min-width: 130px; }
   .payment-table th:nth-child(5),
-  .payment-table td:nth-child(5) { width: 16%; }
+  .payment-table td:nth-child(5) { min-width: 135px; }
   .payment-table th:nth-child(6),
-  .payment-table td:nth-child(6) { width: 20%; }
+  .payment-table td:nth-child(6) { min-width: 180px; }
 }
 
 /* Customer Payment History — 8 balanced columns (Desktop only) */
@@ -9764,35 +9768,34 @@ body {
   .my-invoices-table td:nth-child(10) { min-width: 190px; }
 }
 
-/* Customers — 6 balanced columns */
-@media (min-width: 901px) {
+/* Customers — 6 balanced columns (Desktop only) */
+@media (min-width: 1201px) {
   .customers-table {
     width: 100%;
-    table-layout: fixed;
+    min-width: 960px;
+    table-layout: auto;
   }
 
   .customers-table th,
   .customers-table td {
-    white-space: normal;
-    overflow-wrap: anywhere;
-    word-break: break-word;
+    padding: 14px 12px;
+    white-space: nowrap;
+    font-size: 13.5px;
+    vertical-align: middle;
   }
 
   .customers-table th:nth-child(1),
-  .customers-table td:nth-child(1) { width: 20%; }
+  .customers-table td:nth-child(1) { min-width: 170px; }
   .customers-table th:nth-child(2),
-  .customers-table td:nth-child(2) {
-    width: 22%;
-    white-space: normal;
-    overflow: visible;
-    text-overflow: clip;
-  }
+  .customers-table td:nth-child(2) { min-width: 210px; }
   .customers-table th:nth-child(3),
-  .customers-table td:nth-child(3) { width: 13%; }
+  .customers-table td:nth-child(3) { min-width: 130px; }
   .customers-table th:nth-child(4),
-  .customers-table td:nth-child(4) { width: 22%; }
+  .customers-table td:nth-child(4) { min-width: 220px; }
   .customers-table th:nth-child(5),
-  .customers-table td:nth-child(5) { width: 9%; }
+  .customers-table td:nth-child(5) { min-width: 105px; }
+  .customers-table th:nth-child(6),
+  .customers-table td:nth-child(6) { min-width: 100px; }
   .customers-table th:nth-child(6),
   .customers-table td:nth-child(6) { width: 14%; }
 }

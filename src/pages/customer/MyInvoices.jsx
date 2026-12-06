@@ -373,11 +373,7 @@ function MyInvoices() {
         formData.append("proofFile", selectedFile);
       }
 
-      await API.post("/payment-proofs", formData, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      await API.post("/payment-proofs", formData);
 
       // Close upload modal after successful submission
       setSelectedInvoice(null);
@@ -395,10 +391,13 @@ function MyInvoices() {
     } catch (error) {
       console.error("Payment proof submission error:", error);
 
-      alert(
-        error.response?.data?.message ||
-          "Unable to submit payment request. Please try again."
-      );
+      const message =
+        error.response?.status === 413
+          ? "File is too large. Please upload a file smaller than 4.5 MB."
+          : error.response?.data?.message ||
+            "Unable to submit payment request. Please try again.";
+
+      alert(message);
     } finally {
       setSubmitting(false);
     }

@@ -1,5 +1,6 @@
 
 import { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import {
   Eye,
   Pencil,
@@ -32,6 +33,7 @@ function Customers() {
 
   const [resettingCustomerId, setResettingCustomerId] = useState(null);
   const [openMenuId, setOpenMenuId] = useState(null);
+  const [menuPosition, setMenuPosition] = useState({ top: 0, right: 0 });
 
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -104,10 +106,18 @@ function Customers() {
   }, []);
 
   // TOGGLE ACTION MENU
-  const toggleActionMenu = (customerId) => {
-    setOpenMenuId((currentId) =>
-      currentId === customerId ? null : customerId
-    );
+  const toggleActionMenu = (customerId, event) => {
+    if (openMenuId === customerId) {
+      setOpenMenuId(null);
+      return;
+    }
+
+    const rect = event.currentTarget.getBoundingClientRect();
+    setMenuPosition({
+      top: rect.bottom + 6,
+      right: Math.max(12, window.innerWidth - rect.right),
+    });
+    setOpenMenuId(customerId);
   };
 
   // HANDLE LOGO SELECTION
@@ -398,7 +408,7 @@ function Customers() {
       <button
         type="button"
         className="customer-actions-trigger"
-        onClick={() => toggleActionMenu(customer._id)}
+        onClick={(e) => toggleActionMenu(customer._id, e)}
         aria-label="Customer actions"
         aria-expanded={openMenuId === customer._id}
         title="More actions"
@@ -406,45 +416,57 @@ function Customers() {
         <MoreVertical size={21} />
       </button>
 
-      {openMenuId === customer._id && (
-        <div className="customer-actions-dropdown">
-          <button
-            type="button"
-            onClick={() => {
-              setOpenMenuId(null);
-              handleViewCustomer(customer);
+      {openMenuId === customer._id &&
+        createPortal(
+          <div
+            className="customer-actions-dropdown"
+            style={{
+              position: "fixed",
+              top: `${menuPosition.top}px`,
+              right: `${menuPosition.right}px`,
+              left: "auto",
+              bottom: "auto",
+              zIndex: 9999,
             }}
           >
-            <Eye size={16} />
-            <span>View Customer</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOpenMenuId(null);
+                handleViewCustomer(customer);
+              }}
+            >
+              <Eye size={16} />
+              <span>View Customer</span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setOpenMenuId(null);
-              openEditForm(customer);
-            }}
-          >
-            <Pencil size={16} />
-            <span>Edit Customer</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => {
+                setOpenMenuId(null);
+                openEditForm(customer);
+              }}
+            >
+              <Pencil size={16} />
+              <span>Edit Customer</span>
+            </button>
 
-          <div className="customer-actions-divider" />
+            <div className="customer-actions-divider" />
 
-          <button
-            type="button"
-            className="customer-action-delete"
-            onClick={() => {
-              setOpenMenuId(null);
-              handleDeleteCustomer(customer._id);
-            }}
-          >
-            <Trash2 size={16} />
-            <span>Delete Customer</span>
-          </button>
-        </div>
-      )}
+            <button
+              type="button"
+              className="customer-action-delete"
+              onClick={() => {
+                setOpenMenuId(null);
+                handleDeleteCustomer(customer._id);
+              }}
+            >
+              <Trash2 size={16} />
+              <span>Delete Customer</span>
+            </button>
+          </div>,
+          document.body
+        )}
     </div>
   );
 

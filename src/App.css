@@ -7620,7 +7620,9 @@ body {
   min-width: 0;
   margin-top: 22px;
   overflow-x: auto;
-  overflow-y: visible;
+  overflow-y: hidden;
+  height: auto;
+  max-height: none;
   -webkit-overflow-scrolling: touch;
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -7835,8 +7837,8 @@ body {
   box-shadow: none;
 }
 
-/* Mobile & Tablet (<= 1200px): show responsive cards, hide desktop table */
-@media (max-width: 1200px) {
+/* Mobile (<= 768px): show responsive cards, hide desktop/tablet table */
+@media (max-width: 768px) {
   .customers-desktop-view {
     display: none;
   }
@@ -9768,20 +9770,44 @@ body {
   .my-invoices-table td:nth-child(10) { min-width: 190px; }
 }
 
-/* Customers — 6 balanced columns (Desktop only) */
-@media (min-width: 1201px) {
+/* Customers — 6 balanced columns (Desktop & Tablet) */
+@media (min-width: 769px) {
+  .customers-mobile-view {
+    display: none !important;
+  }
+
   .customers-table {
+    display: table;
     width: 100%;
     min-width: 960px;
     table-layout: auto;
   }
 
+  .customers-table thead {
+    display: table-header-group;
+  }
+
+  .customers-table tbody {
+    display: table-row-group;
+  }
+
+  .customers-table tbody tr {
+    display: table-row;
+  }
+
   .customers-table th,
   .customers-table td {
+    display: table-cell;
     padding: 14px 12px;
     white-space: nowrap;
     font-size: 13.5px;
     vertical-align: middle;
+    text-align: left;
+  }
+
+  .customers-table td::before {
+    display: none;
+    content: none;
   }
 
   .customers-table th:nth-child(1),

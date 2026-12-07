@@ -11,6 +11,7 @@ import {
 import Header from "../../components/Header";
 import InvoiceTemplate from "../../components/InvoiceTemplate";
 import API from "../../services/api";
+import { preparePaymentProofFile } from "../../utils/compressImage";
 
 const formatPKR = (amount) =>
   `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
@@ -362,6 +363,12 @@ function MyInvoices() {
     try {
       setSubmitting(true);
 
+      // Vercel rejects request bodies over 4.5 MB, so large phone photos
+      // are compressed in the browser before the request is sent.
+      const fileToUpload = isCash
+        ? null
+        : await preparePaymentProofFile(selectedFile);
+
       const formData = new FormData();
 
       formData.append("invoiceId", selectedInvoice._id);
@@ -369,8 +376,8 @@ function MyInvoices() {
       formData.append("paymentDate", paymentDate);
       formData.append("paymentMethod", paymentMethod);
 
-      if (selectedFile) {
-        formData.append("proofFile", selectedFile);
+      if (fileToUpload) {
+        formData.append("proofFile", fileToUpload);
       }
 
       await API.post("/payment-proofs", formData);
@@ -393,8 +400,9 @@ function MyInvoices() {
 
       const message =
         error.response?.status === 413
-          ? "File is too large. Please upload a file smaller than 4.5 MB."
+          ? "File is too large. Please upload a file smaller than 4 MB."
           : error.response?.data?.message ||
+            error.message ||
             "Unable to submit payment request. Please try again.";
 
       alert(message);
@@ -793,7 +801,8 @@ function MyInvoices() {
                   <p className="proof-upload-note">
                     Upload proof for your remaining balance.
                     Accepted formats: PDF, JPG, PNG and other image
-                    formats.
+                    formats. Large images are compressed automatically;
+                    files must be under 4 MB.
                   </p>
                 </>
               )}

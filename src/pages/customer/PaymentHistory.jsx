@@ -3,8 +3,7 @@ import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import Header from "../../components/Header";
 import API from "../../services/api";
-
-const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+import { getPaymentProofUrl } from "../../utils/paymentProofUrl";
 
 function PaymentHistory() {
   const [payments, setPayments] = useState([]);
@@ -13,17 +12,7 @@ function PaymentHistory() {
   const [selectedProof, setSelectedProof] = useState(null);
 
   // PAYMENT PROOF FILE URL
-  const getProofUrl = (fileName) => {
-    if (!fileName) return "";
-
-    if (fileName.startsWith("http")) {
-      return fileName;
-    }
-
-    const cleanFileName = fileName.replace(/^\/+/, "");
-
-    return `${SERVER_URL}/uploads/payment-proofs/${cleanFileName}`;
-  };
+  const getProofUrl = (fileName) => getPaymentProofUrl(fileName);
 
   useEffect(() => {
     const fetchData = async () => {

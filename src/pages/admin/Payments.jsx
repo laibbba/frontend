@@ -3,8 +3,10 @@ import { useState, useEffect, useCallback } from "react";
 import { Eye, X } from "lucide-react";
 import Header from "../../components/Header";
 import API from "../../services/api";
-
-const SERVER_URL = import.meta.env.VITE_SERVER_URL;
+import {
+  getPaymentProofUrl,
+  isPdfFile,
+} from "../../utils/paymentProofUrl";
 
 const formatPKR = (amount) =>
   `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
@@ -29,17 +31,7 @@ function Payments() {
   const [reviewNote, setReviewNote] = useState("");
 
   // PAYMENT PROOF FILE URL
-  const getProofUrl = (fileName) => {
-    if (!fileName) return "";
-
-    if (fileName.startsWith("http")) {
-      return fileName;
-    }
-
-    const cleanFileName = fileName.replace(/^\/+/, "");
-
-    return `${SERVER_URL}/uploads/payment-proofs/${cleanFileName}`;
-  };
+  const getProofUrl = (fileName) => getPaymentProofUrl(fileName);
 
   // FETCH PAYMENT PROOFS
   const fetchPayments = useCallback(async () => {
@@ -293,17 +285,29 @@ function Payments() {
                     Open Proof File
                   </a>
 
-                  <img
-                    src={getProofUrl(selectedPayment.proofFile)}
-                    alt="Payment Proof"
-                    style={{
-                      width: "100%",
-                      maxWidth: "450px",
-                      marginTop: "12px",
-                      borderRadius: "8px",
-                      border: "1px solid #ddd",
-                    }}
-                  />
+                  {isPdfFile(selectedPayment.proofFile) ? (
+                    <p
+                      style={{
+                        marginTop: "10px",
+                        color: "#666",
+                        fontSize: "14px",
+                      }}
+                    >
+                      PDF file — open it in a new tab to view.
+                    </p>
+                  ) : (
+                    <img
+                      src={getProofUrl(selectedPayment.proofFile)}
+                      alt="Payment Proof"
+                      style={{
+                        width: "100%",
+                        maxWidth: "450px",
+                        marginTop: "12px",
+                        borderRadius: "8px",
+                        border: "1px solid #ddd",
+                      }}
+                    />
+                  )}
                 </div>
               ) : (
                 <strong>No file uploaded</strong>

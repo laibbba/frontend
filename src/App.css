@@ -10174,3 +10174,71 @@ body {
     font-size: 21px;
   }
 }
+
+/* Mobile & Print fixes for Payment History & Receipt Modals */
+@media (max-width: 600px) {
+  .payment-modal-content,
+  .receipt-modal-content {
+    width: calc(100vw - 20px) !important;
+    max-width: 100% !important;
+    padding: 14px 12px !important;
+    box-sizing: border-box;
+    overflow-x: hidden;
+  }
+
+  .receipt-modal-toolbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .receipt-modal-toolbar .payment-modal-actions {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .receipt-modal-toolbar .payment-modal-actions button {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .receipt-details-grid {
+    grid-template-columns: 1fr !important;
+    gap: 8px !important;
+  }
+
+  .receipt-print-area table,
+  .payment-history-table {
+    width: 100%;
+    table-layout: fixed;
+  }
+
+  .receipt-print-area th,
+  .receipt-print-area td,
+  .payment-history-table th,
+  .payment-history-table td {
+    padding: 7px 5px !important;
+    font-size: 11px !important;
+    white-space: normal !important;
+    word-break: break-word;
+  }
+}
+
+@media print {
+  .invoice-modal,
+  .payment-modal-content,
+  .receipt-modal-content {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+  }
+
+  .receipt-modal-toolbar {
+    display: none !important;
+  }
+}

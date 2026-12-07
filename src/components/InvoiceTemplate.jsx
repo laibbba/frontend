@@ -134,6 +134,7 @@ function InvoiceTemplate({
     setTimeout(cleanup, 30000);
 
     window.print();
+    setPrinting(false);
   };
 
   // AUTO PRINT WHEN OPENED FROM CUSTOMER INVOICES

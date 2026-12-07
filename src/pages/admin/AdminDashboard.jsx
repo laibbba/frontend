@@ -578,8 +578,8 @@ function AdminDashboard() {
                   </div>
 
                   <div className="admin-accordion-text">
-                    <h3>Customers</h3>
-                    <p>Recently registered customers</p>
+                    <h3>Users</h3>
+                    <p>Recently registered users</p>
                   </div>
 
                 </div>
@@ -606,7 +606,7 @@ function AdminDashboard() {
 
                       <thead>
                         <tr>
-                          <th>Customer Name</th>
+                          <th>User Name</th>
                           <th>Email</th>
                           <th>Phone</th>
                           <th>City</th>
@@ -631,7 +631,7 @@ function AdminDashboard() {
                           ))
                         ) : (
                           <tr>
-                            <td colSpan="5">No customers found.</td>
+                            <td colSpan="5">No user found.</td>
                           </tr>
                         )}
                       </tbody>

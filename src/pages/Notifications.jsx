@@ -16,22 +16,11 @@ import {
 
 import Header from "../components/Header";
 import API from "../services/api";
-import { requestFirebaseToken } from "../firebase/firebaseMessaging";
 
 function Notifications({ role }) {
   const [notifications, setNotifications] = useState([]);
   const [unreadCount, setUnreadCount] = useState(0);
   const [loading, setLoading] = useState(true);
-
-  const [browserPermission, setBrowserPermission] = useState(
-    () =>
-      typeof Notification !== "undefined"
-        ? Notification.permission
-        : "unsupported"
-  );
-
-  const [enablingNotifications, setEnablingNotifications] = useState(false);
-  const [firebaseEnabled, setFirebaseEnabled] = useState(false);
 
   const navigate = useNavigate();
 
@@ -50,48 +39,9 @@ function Notifications({ role }) {
     }
   };
 
-  // If permission was already granted, register/save token again.
   useEffect(() => {
     fetchNotifications();
-
-    const setupExistingPermission = async () => {
-      if (
-        typeof Notification !== "undefined" &&
-        Notification.permission === "granted"
-      ) {
-        const token = await requestFirebaseToken();
-
-        if (token) {
-          setFirebaseEnabled(true);
-        }
-      }
-    };
-
-    setupExistingPermission();
   }, []);
-
-  // Enable browser notifications after user's click
-  const enableBrowserNotifications = async () => {
-    try {
-      setEnablingNotifications(true);
-
-      const token = await requestFirebaseToken();
-
-      if (typeof Notification !== "undefined") {
-        setBrowserPermission(Notification.permission);
-      }
-
-      if (token) {
-        setFirebaseEnabled(true);
-      } else {
-        setFirebaseEnabled(false);
-      }
-    } catch (error) {
-      console.error("Could not enable browser notifications:", error);
-    } finally {
-      setEnablingNotifications(false);
-    }
-  };
 
   const markAllAsRead = async () => {
     try {
@@ -183,75 +133,6 @@ function Notifications({ role }) {
       />
 
       <section className="notifications-container">
-
-        {/* BROWSER PUSH NOTIFICATIONS */}
-        <div className="browser-notification-card">
-          <div className="browser-notification-info">
-            <div className="browser-notification-icon">
-              <BellRing size={22} />
-            </div>
-
-            <div>
-              <h3>Browser Notifications</h3>
-
-              <p>
-                Receive invoice and payment updates directly on your device.
-              </p>
-
-              {firebaseEnabled ? (
-                <span className="browser-notification-status enabled">
-                  Notifications are enabled
-                </span>
-              ) : browserPermission === "denied" ? (
-                <span className="browser-notification-status denied">
-                  Notifications are blocked in browser settings.
-                </span>
-              ) : browserPermission === "unsupported" ? (
-                <span className="browser-notification-status denied">
-                  This browser does not support push notifications.
-                </span>
-              ) : (
-                <span className="browser-notification-status">
-                  Browser notifications are not enabled yet.
-                </span>
-              )}
-            </div>
-          </div>
-
-          {firebaseEnabled ? (
-            <button
-              type="button"
-              className="browser-notification-enable enabled"
-              disabled
-            >
-              <Check size={16} />
-              Enabled
-            </button>
-          ) : (
-            <button
-              type="button"
-              className="browser-notification-enable"
-              onClick={enableBrowserNotifications}
-              disabled={
-                enablingNotifications ||
-                browserPermission === "denied" ||
-                browserPermission === "unsupported"
-              }
-            >
-              {enablingNotifications ? (
-                <>
-                  <RefreshCw size={16} />
-                  Enabling...
-                </>
-              ) : (
-                <>
-                  <BellRing size={16} />
-                  Enable Notifications
-                </>
-              )}
-            </button>
-          )}
-        </div>
 
         <div className="notifications-toolbar">
           <div className="notifications-heading">

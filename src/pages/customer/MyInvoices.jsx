@@ -544,7 +544,7 @@ function MyInvoices() {
                           className="my-invoice-icon-button"
                           title="Print / Save as PDF"
                           aria-label="Print / Save as PDF"
-                          onClick={() => handlePrintInvoice(invoice)}
+                          onClick={() => handleViewInvoice(invoice)}
                           style={{
                             ...iconButtonStyle,
                             background: "#E8EDF3",

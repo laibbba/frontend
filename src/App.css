@@ -10209,21 +10209,88 @@ body {
     gap: 8px !important;
   }
 
-  .receipt-print-area table,
-  .payment-history-table {
-    width: 100%;
-    table-layout: fixed;
+  .payment-modal-content .invoice-table-container {
+    overflow-x: visible !important;
+    width: 100% !important;
+    min-width: 0 !important;
   }
 
-  .receipt-print-area th,
-  .receipt-print-area td,
-  .payment-history-table th,
-  .payment-history-table td {
-    padding: 7px 5px !important;
-    font-size: 11px !important;
-    white-space: normal !important;
+  .receipt-print-area table,
+  .payment-modal-content .invoice-table,
+  .receipt-history-table {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .payment-modal-content .invoice-table thead,
+  .receipt-history-table thead {
+    display: none;
+  }
+
+  .payment-modal-content .invoice-table tbody,
+  .receipt-history-table tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100% !important;
+  }
+
+  .payment-modal-content .invoice-table tr,
+  .receipt-history-table tr {
+    display: block;
+    width: 100% !important;
+    box-sizing: border-box;
+    border: 1px solid var(--border, #dce5dd);
+    border-radius: 10px;
+    padding: 10px 12px;
+    background: var(--surface, #ffffff);
+  }
+
+  .payment-modal-content .invoice-table td,
+  .receipt-history-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 5px 0 !important;
+    border: none !important;
+    font-size: 12.5px !important;
+    text-align: right;
     word-break: break-word;
   }
+
+  .payment-modal-content .invoice-table td::before,
+  .receipt-history-table td::before {
+    font-weight: 600;
+    color: var(--text-muted, #607265);
+    text-align: left;
+    flex-shrink: 0;
+  }
+
+  .payment-modal-content .invoice-table td[colspan],
+  .receipt-history-table td[colspan] {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .payment-modal-content .invoice-table td[colspan]::before,
+  .receipt-history-table td[colspan]::before {
+    content: none;
+  }
+
+  .payment-modal-content .invoice-table td:nth-child(1)::before { content: "Date"; }
+  .payment-modal-content .invoice-table td:nth-child(2)::before { content: "Amount"; }
+  .payment-modal-content .invoice-table td:nth-child(3)::before { content: "Method"; }
+  .payment-modal-content .invoice-table td:nth-child(4)::before { content: "Reference"; }
+
+  .receipt-history-table td:nth-child(1)::before { content: "#"; }
+  .receipt-history-table td:nth-child(2)::before { content: "Date"; }
+  .receipt-history-table td:nth-child(3)::before { content: "Amount"; }
+  .receipt-history-table td:nth-child(4)::before { content: "Method"; }
+  .receipt-history-table td:nth-child(5)::before { content: "Reference"; }
 }
 
 @media print {

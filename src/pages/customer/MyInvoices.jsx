@@ -587,12 +587,7 @@ function MyInvoices() {
                           }
                           aria-label="Upload / Resubmit Proof"
                           onClick={() => {
-                            if (balance <= 0) {
-                              alert("This invoice is already fully paid.");
-                              return;
-                            }
-
-                            if (latestProof?.status === "Pending") {
+                            if (balance > 0 && latestProof?.status === "Pending") {
                               alert(
                                 "Your payment proof is already submitted and awaiting admin review."
                               );
@@ -711,7 +706,87 @@ function MyInvoices() {
               <strong>{formatPKR(getBalance(selectedInvoice))}</strong>
             </div>
 
-            <form onSubmit={handleSubmitProof}>
+            {getBalance(selectedInvoice) <= 0 ? (
+              <div className="fully-paid-proof-notice" style={{ marginTop: "14px" }}>
+                <div
+                  style={{
+                    padding: "12px 14px",
+                    borderRadius: "8px",
+                    background: "#eaf4ec",
+                    border: "1px solid #b9d7bf",
+                    color: "#255232",
+                    fontWeight: 600,
+                    marginBottom: "14px",
+                  }}
+                >
+                  This invoice is fully paid.
+                </div>
+
+                <h4 style={{ margin: "0 0 10px", fontSize: "14px" }}>
+                  Previously Uploaded Payment Proofs
+                </h4>
+
+                {selectedInvoice.proofs?.length > 0 ? (
+                  <div style={{ display: "grid", gap: "10px", maxHeight: "260px", overflowY: "auto" }}>
+                    {selectedInvoice.proofs.map((proof, index) => (
+                      <div
+                        className="payment-proof-card"
+                        key={proof._id || index}
+                      >
+                        <strong>
+                          {proof.proofFile ||
+                            (proof.paymentMethod === "Cash (Hand-to-Hand)"
+                              ? "Cash payment request (no file required)"
+                              : "No file uploaded")}
+                        </strong>
+                        <span className={`status ${getProofStatusClass(proof.status)}`}>
+                          {proof.status === "Pending"
+                            ? "Submitted - Under Review"
+                            : proof.status}
+                        </span>
+                        <p>Payment Method: {proof.paymentMethod || "—"}</p>
+                        <p>Payment Amount: {formatPKR(proof.amount)}</p>
+                        <p>Payment Date: {formatDate(proof.paymentDate)}</p>
+                        {proof.proofFile && (
+                          <a
+                            href={`${API.defaults.baseURL}/payment-proofs/file/${encodeURIComponent(
+                              proof.proofFile
+                            )}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            style={{
+                              display: "inline-block",
+                              marginTop: "6px",
+                              fontSize: "13px",
+                              fontWeight: 600,
+                              color: "#2f6b43",
+                              textDecoration: "underline",
+                            }}
+                          >
+                            View Proof File
+                          </a>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p style={{ color: "var(--text-muted)", fontSize: "13px" }}>
+                    No payment proofs have been uploaded for this invoice.
+                  </p>
+                )}
+
+                <div className="invoice-form-actions" style={{ marginTop: "16px" }}>
+                  <button
+                    type="button"
+                    className="cancel-btn"
+                    onClick={() => setSelectedInvoice(null)}
+                  >
+                    Close
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmitProof}>
               <label className="proof-upload-label">
                 Payment Amount
               </label>
@@ -830,6 +905,7 @@ function MyInvoices() {
                 </button>
               </div>
             </form>
+            )}
           </div>
         </div>
       )}

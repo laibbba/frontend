@@ -106,30 +106,34 @@ function InvoiceTemplate({
   };
 
   // PRINT / SAVE PDF + ACTIVITY LOG
-  const handlePrint = async () => {
+  const handlePrint = () => {
     if (printing) return;
 
     setPrinting(true);
 
-    try {
-      // Log activity before opening print dialog
-      if (invoice?._id) {
-        await API.post(`/invoices/${invoice._id}/print`);
-      }
+    if (invoice?._id) {
+      API.post(`/invoices/${invoice._id}/print`).catch((error) => {
+        console.error(
+          "Invoice print activity logging failed:",
+          error.response?.data?.message || error.message
+        );
+      });
+    }
 
-      window.print();
-    } catch (error) {
-      console.error(
-        "Invoice print activity logging failed:",
-        error.response?.data?.message || error.message
-      );
-
-      // Printing should still work if logging fails
-      window.print();
-    } finally {
+    let cleanedUp = false;
+    const cleanup = () => {
+      if (cleanedUp) return;
+      cleanedUp = true;
+      window.removeEventListener("afterprint", cleanup);
       setPrinting(false);
       onPrintComplete?.();
-    }
+    };
+
+    window.addEventListener("afterprint", cleanup);
+    // Fallback for mobile browsers that do not fire afterprint reliably
+    setTimeout(cleanup, 30000);
+
+    window.print();
   };
 
   // AUTO PRINT WHEN OPENED FROM CUSTOMER INVOICES
@@ -137,7 +141,11 @@ function InvoiceTemplate({
     if (!autoPrint || autoPrintStarted.current || !invoice) return;
 
     autoPrintStarted.current = true;
-    handlePrint();
+    const rafId = requestAnimationFrame(() => {
+      handlePrint();
+    });
+
+    return () => cancelAnimationFrame(rafId);
   }, [autoPrint, invoice]);
 
   if (!invoice) return null;

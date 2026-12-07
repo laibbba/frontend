@@ -34,72 +34,55 @@ function ForgotPassword() {
   };
 
   return (
-    <div className="lgn">
-      <section className="lgn-hero">
-        <h1>
-          Secure your account,
-          <br />
-          regain access easily.
-        </h1>
-
-        <p>
-          Enter your registered email address and we will
-          send you a password reset link.
-        </p>
-      </section>
-
-      <section className="lgn-formside">
-        <div className="lgn-formwrap">
-          <h2>Forgot password?</h2>
-
-          <p className="lgn-sub">
-            Enter your registered email address.
-          </p>
-
-          <form onSubmit={handleSubmit}>
-            <label className="lgn-label" htmlFor="forgot-email">
-              Email address
-            </label>
-
-            <div className="lgn-field">
-              <span className="lgn-field-icon">
-                <Mail size={20} />
-              </span>
-
-              <input
-                id="forgot-email"
-                className="lgn-input"
-                type="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-            </div>
-
-            {message && (
-              <p className="lgn-success">{message}</p>
-            )}
-
-            {error && (
-              <p className="lgn-error">{error}</p>
-            )}
-
-            <button
-              type="submit"
-              className="lgn-submit"
-              disabled={loading}
-            >
-              {loading ? "Sending..." : "Send reset link"}
-            </button>
-          </form>
-
-          <Link to="/" className="lgn-link">
-            <ArrowLeft size={16} />
-            Back to login
-          </Link>
+    <div className="fp-page">
+      <div className="fp-card">
+        <div className="fp-badge" aria-hidden="true">
+          <Mail size={24} />
         </div>
-      </section>
+
+        <h1 className="fp-title">Forgot password?</h1>
+        <p className="fp-subtitle">
+          Enter your registered email address and we&apos;ll send you a link to reset your password.
+        </p>
+
+        <form onSubmit={handleSubmit} className="fp-form">
+          <label className="lgn-label" htmlFor="forgot-email">
+            Email address
+          </label>
+
+          <div className="lgn-field">
+            <span className="lgn-field-icon">
+              <Mail size={19} />
+            </span>
+
+            <input
+              id="forgot-email"
+              className="lgn-input"
+              type="email"
+              placeholder="name@company.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+
+          {message && <p className="lgn-success">{message}</p>}
+          {error && <p className="lgn-error">{error}</p>}
+
+          <button
+            type="submit"
+            className="lgn-submit"
+            disabled={loading}
+          >
+            {loading ? "Sending..." : "Send reset link"}
+          </button>
+        </form>
+
+        <Link to="/" className="fp-back">
+          <ArrowLeft size={16} />
+          <span>Back to login</span>
+        </Link>
+      </div>
     </div>
   );
 }

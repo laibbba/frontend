@@ -10309,3 +10309,151 @@ body {
     display: none !important;
   }
 }
+
+
+/* =========================================================
+   AUTH GUARD - SHOWN FOR PROTECTED PAGES WITHOUT A SESSION
+   ========================================================= */
+.auth-guard-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  background: var(--page-bg, #f1f4f0);
+  color: var(--text-main, #35483a);
+}
+
+.auth-guard-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 40px 32px 34px;
+  text-align: center;
+  background: var(--surface, #ffffff);
+  border: 1px solid var(--border, #dce4dc);
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(53, 72, 58, 0.08);
+}
+
+.auth-guard-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: #e5efe5;
+  color: #35483a;
+}
+
+.auth-guard-title {
+  margin: 0 0 10px;
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  color: var(--text-main, #253328);
+}
+
+.auth-guard-text {
+  margin: 0 auto 26px;
+  max-width: 340px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--text-muted, #5c6b60);
+}
+
+.auth-guard-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 220px;
+  height: 46px;
+  padding: 0 22px;
+  border-radius: 8px;
+  background: #526d58;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.auth-guard-btn:hover {
+  background: #435b49;
+}
+
+.auth-guard-link {
+  display: block;
+  margin-top: 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #526d58;
+  text-decoration: none;
+}
+
+.auth-guard-link:hover {
+  text-decoration: underline;
+}
+
+:root[data-theme="dark"] .auth-guard-icon {
+  background: rgba(111, 148, 120, 0.18);
+  color: #b7d1bd;
+}
+
+:root[data-theme="dark"] .auth-guard-btn {
+  background: #dce5dc;
+  color: #35483a;
+  border: 1px solid #c7d3c6;
+}
+
+:root[data-theme="dark"] .auth-guard-btn:hover {
+  background: #b9ccb8;
+  color: #293c2e;
+}
+
+:root[data-theme="dark"] .auth-guard-link {
+  color: #a9c4b0;
+}
+
+@media (max-width: 480px) {
+  .auth-guard-card {
+    padding: 32px 22px 28px;
+    border-radius: 14px;
+  }
+
+  .auth-guard-title {
+    font-size: 20px;
+  }
+
+  .auth-guard-text {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
+   FORGOT PASSWORD - KEEP THE BUTTON LABEL ON ONE LINE
+   ========================================================= */
+.fp-form .lgn-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: none;
+  height: 46px;
+  padding: 0 16px;
+  font-size: 15px;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .fp-form .lgn-submit {
+    height: 44px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+}

@@ -10,6 +10,7 @@ import Login from "./pages/Login";
 import ForgotPassword from "./pages/ForgotPassword";
 import ResetPassword from "./pages/ResetPassword";
 import DashboardLayout from "./layouts/DashboardLayout";
+import AuthGuard from "./components/AuthGuard";
 
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import Invoices from "./pages/admin/Invoices";
@@ -47,7 +48,11 @@ function App() {
 
         <Route
           path="/admin"
-          element={<DashboardLayout role="admin" />}
+          element={
+            <AuthGuard role="admin">
+              <DashboardLayout role="admin" />
+            </AuthGuard>
+          }
         >
           <Route index element={<AdminDashboard />} />
 
@@ -70,7 +75,11 @@ function App() {
 
         <Route
           path="/customer"
-          element={<DashboardLayout role="customer" />}
+          element={
+            <AuthGuard role="customer">
+              <DashboardLayout role="customer" />
+            </AuthGuard>
+          }
         >
           <Route index element={<CustomerDashboard />} />
           <Route path="invoices" element={<MyInvoices />} />

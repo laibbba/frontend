@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import Header from "../../components/Header";
 import InvoiceTemplate from "../../components/InvoiceTemplate";
 import API from "../../services/api";
@@ -203,6 +203,8 @@ function Invoices() {
   const [customers, setCustomers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [sendingInvoiceId, setSendingInvoiceId] = useState(null);
+  const [savingInvoice, setSavingInvoice] = useState(false);
+  const savingRef = useRef(false);
 
   const [editorInvoice, setEditorInvoice] = useState(null);
   const [selectedInvoice, setSelectedInvoice] = useState(null);
@@ -468,28 +470,34 @@ function Invoices() {
 
   // SAVE OR UPDATE INVOICE
   const saveInvoice = async (deliveryStatus) => {
+    if (savingRef.current) return;
+
     if (!validateInvoice()) return;
+
+    savingRef.current = true;
+    setSavingInvoice(true);
 
     try {
       const payload = prepareInvoicePayload();
 
-      let invoiceId = editingId;
+      let emailSent;
 
       if (editingId) {
-        await API.put(`/invoices/${editingId}`, {
+        const response = await API.put(`/invoices/${editingId}`, {
           ...payload,
           deliveryStatus,
         });
+
+        emailSent = response.data.emailSent;
       } else {
-        const response = await API.post("/invoices", payload);
+        // Send status is included in the create request so the invoice is
+        // created and emailed in a single operation (no duplicate submit).
+        const response = await API.post("/invoices", {
+          ...payload,
+          deliveryStatus,
+        });
 
-        invoiceId = response.data.data._id;
-
-        if (deliveryStatus === "Sent") {
-          await API.put(`/invoices/${invoiceId}`, {
-            deliveryStatus: "Sent",
-          });
-        }
+        emailSent = response.data.emailSent;
       }
 
       setEditorInvoice(null);
@@ -497,16 +505,23 @@ function Invoices() {
 
       await loadInvoices();
 
-      alert(
-        deliveryStatus === "Sent"
-          ? "Invoice sent successfully."
-          : "Invoice saved as Draft."
-      );
+      if (deliveryStatus === "Sent") {
+        alert(
+          emailSent === false
+            ? "Invoice sent, but the email could not be delivered. Please check the email settings or try again."
+            : "Invoice sent successfully."
+        );
+      } else {
+        alert("Invoice saved as Draft.");
+      }
     } catch (error) {
       alert(
         error.response?.data?.message ||
           "Unable to save invoice."
       );
+    } finally {
+      savingRef.current = false;
+      setSavingInvoice(false);
     }
   };
 
@@ -531,13 +546,17 @@ function Invoices() {
     try {
       setSendingInvoiceId(invoice.backendId);
 
-      await API.put(`/invoices/${invoice.backendId}`, {
+      const response = await API.put(`/invoices/${invoice.backendId}`, {
         deliveryStatus: "Sent",
       });
 
       await loadInvoices();
 
-      alert("Invoice sent successfully.");
+      alert(
+        response.data.emailSent === false
+          ? "Invoice sent, but the email could not be delivered. Please check the email settings or try again."
+          : "Invoice sent successfully."
+      );
     } catch (error) {
       alert(
         error.response?.data?.message ||
@@ -899,6 +918,7 @@ function Invoices() {
           invoice={editorInvoice}
           customers={customers}
           editable={true}
+          saving={savingInvoice}
           onInvoiceChange={handleInvoiceChange}
           onAddRow={addItemRow}
           onRemoveRow={removeItemRow}

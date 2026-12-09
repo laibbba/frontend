@@ -46,6 +46,7 @@ function InvoiceTemplate({
   customers = [],
   editable = false,
   autoPrint = false,
+  saving = false,
   onPrintComplete,
   onInvoiceChange,
   onAddRow,
@@ -163,18 +164,27 @@ function InvoiceTemplate({
           </div>
 
           <div className="inv-edit-actions">
-            <button type="button" onClick={onSaveDraft}>
-              Save Draft
+            <button
+              type="button"
+              onClick={onSaveDraft}
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Save Draft"}
             </button>
 
-            <button type="button" onClick={onSend}>
-              Send Invoice
+            <button
+              type="button"
+              onClick={onSend}
+              disabled={saving}
+            >
+              {saving ? "Sending..." : "Send Invoice"}
             </button>
 
             <button
               type="button"
               className="inv-cancel-btn"
               onClick={onCancel}
+              disabled={saving}
             >
               Cancel
             </button>
@@ -482,22 +492,25 @@ function InvoiceTemplate({
                     type="button"
                     className="inv-save-btn"
                     onClick={onSaveDraft}
+                    disabled={saving}
                   >
-                    Save as Draft
+                    {saving ? "Saving..." : "Save as Draft"}
                   </button>
 
                   <button
                     type="button"
                     className="inv-send-btn"
                     onClick={onSend}
+                    disabled={saving}
                   >
-                    Send Invoice
+                    {saving ? "Sending..." : "Send Invoice"}
                   </button>
 
                   <button
                     type="button"
                     className="inv-cancel-bottom-btn"
                     onClick={onCancel}
+                    disabled={saving}
                   >
                     Cancel
                   </button>

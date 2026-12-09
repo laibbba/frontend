@@ -385,8 +385,8 @@ function Invoices() {
       return false;
     }
 
-    if (!/^\d{1,6}$/.test(invoiceNumber)) {
-      alert("Invoice Number must be numeric and up to 6 digits.");
+    if (invoiceNumber.length > 6) {
+      alert("Invoice Number cannot exceed 6 characters.");
       return false;
     }
 

@@ -10457,3 +10457,347 @@ body {
     padding: 0 12px;
   }
 }
+
+/* =========================================================
+   MOBILE & TABLET USABILITY
+   - 16px form controls (stops iOS zoom-on-focus)
+   - comfortable tap targets
+   - full-width notification dropdown
+   - phone-friendly invoice editor
+   ========================================================= */
+
+.inv-mobile-editor {
+  display: none;
+}
+
+@media screen and (max-width: 900px) {
+  /* Keep every editable field at 16px so phones do not zoom on focus.
+     The scaled A4 page keeps its own compact controls. */
+  .lgn-input,
+  .admin-main input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.inv-edit-control),
+  .admin-main select:not(.inv-edit-control),
+  .admin-main textarea:not(.inv-edit-control),
+  .invoice-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.inv-edit-control),
+  .invoice-modal select:not(.inv-edit-control),
+  .invoice-modal textarea:not(.inv-edit-control) {
+    font-size: 16px;
+  }
+
+  /* Comfortable tap targets for icon-only and compact controls */
+  .invoice-actions-trigger,
+  .customer-actions-trigger {
+    width: 40px;
+    height: 40px;
+  }
+
+  .payment-proof-eye-button,
+  .notification-delete,
+  .notification-panel-footer button,
+  .notifications-page-actions button,
+  .notification-refresh-btn,
+  .notification-mark-all-btn,
+  .mark-all-read,
+  .modal-close-icon,
+  .payment-modal-close,
+  .customers-modal-close-btn,
+  .invoice-preview-heading .action-button,
+  .my-invoices-table .my-invoice-icon-button {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
+  .my-invoices-table .my-invoice-icon-button {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+  }
+
+  .invoice-preview-heading .action-button,
+  .inv-toolbar button,
+  .activity-refresh-btn,
+  .activity-apply-btn,
+  .activity-clear-btn,
+  .activity-pagination-controls button,
+  .notifications-page-actions button {
+    min-height: 40px;
+  }
+
+  .activity-pagination-controls button {
+    min-width: 40px;
+  }
+
+  .lgn-check {
+    min-height: 44px;
+  }
+
+  .lgn-check input {
+    width: 20px;
+    height: 20px;
+    min-width: 20px;
+    min-height: 20px;
+  }
+
+  .lgn-link,
+  .fp-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+  }
+
+  /* Mobile invoice editor: easy form instead of a 43%-scaled A4 page */
+  .inv-wrap.is-editable {
+    padding: 10px 8px 14px;
+  }
+
+  /* The mobile editor has its own action bar at the bottom */
+  .inv-wrap.is-editable .inv-edit-actions {
+    display: none;
+  }
+
+  .inv-wrap.is-editable .inv-mobile-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto 16px;
+    box-sizing: border-box;
+  }
+
+  .inv-mobile-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+    background: var(--surface, #fff);
+    border: 1px solid var(--border, #dce5dc);
+    border-radius: 12px;
+    box-sizing: border-box;
+  }
+
+  .inv-mobile-section h4 {
+    margin: 0;
+    color: var(--text-main, #35483a);
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .inv-mobile-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    color: var(--text-muted, #718073);
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .inv-mobile-field input,
+  .inv-mobile-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid var(--border, #dce5dc);
+    border-radius: 8px;
+    background: var(--surface, #fff);
+    color: var(--text-main, #35483a);
+    font: inherit;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+
+  .inv-mobile-field input:focus,
+  .inv-mobile-field select:focus {
+    border-color: var(--primary, #456b52);
+    outline: 2px solid rgba(69, 107, 82, 0.18);
+    outline-offset: 1px;
+  }
+
+  .inv-mobile-customer-hint {
+    margin: -4px 0 0;
+    color: var(--text-muted, #718073);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .inv-mobile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .inv-mobile-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    background: var(--surface-soft, #f8faf8);
+    border: 1px solid var(--border, #dce5dc);
+    border-radius: 10px;
+  }
+
+  .inv-mobile-item-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: var(--text-main, #35483a);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .inv-mobile-remove {
+    min-height: 40px;
+    padding: 0 10px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: #c45c5c;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .inv-mobile-remove:hover {
+    background: rgba(196, 92, 92, 0.1);
+  }
+
+  .inv-mobile-add {
+    min-height: 44px;
+    border: 1px dashed var(--border, #dce5dc);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--primary, #456b52);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .inv-mobile-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border, #dce5dc);
+    color: var(--text-main, #35483a);
+    font-size: 14px;
+  }
+
+  .inv-mobile-total strong {
+    font-size: 16px;
+  }
+
+  .inv-mobile-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .inv-mobile-actions button {
+    min-height: 46px;
+    border: 0;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .inv-mobile-actions button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .inv-mobile-save {
+    background: var(--surface-muted, #e8f0e8);
+    color: var(--text-main, #35483a);
+    border: 1px solid var(--border, #dce5dc) !important;
+  }
+
+  .inv-mobile-send {
+    background: var(--primary, #456b52);
+    color: #fff;
+  }
+
+  .inv-mobile-cancel {
+    grid-column: 1 / -1;
+    background: transparent;
+    color: var(--text-muted, #718073);
+  }
+
+  /* Collapsible, still-printable invoice preview */
+  .inv-preview-panel {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    box-sizing: border-box;
+  }
+
+  .inv-preview-panel > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 10px;
+    padding: 0 12px;
+    border: 1px solid var(--border, #dce5dc);
+    border-radius: 9px;
+    background: var(--surface, #fff);
+    color: var(--text-main, #35483a);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .inv-preview-panel > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .inv-preview-panel > summary::after {
+    content: "+";
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .inv-preview-panel[open] > summary::after {
+    content: "\2212";
+  }
+
+  .inv-preview-panel:not([open]) > .inv-viewport {
+    display: none !important;
+  }
+}
+
+@media screen and (min-width: 901px) {
+  .inv-mobile-editor {
+    display: none !important;
+  }
+
+  .inv-preview-panel > summary {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .notification-panel {
+    position: fixed !important;
+    top: 64px !important;
+    left: 12px !important;
+    right: 12px !important;
+    width: auto !important;
+    max-width: none !important;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .mobile-topbar-title {
+    font-size: 13px !important;
+  }
+}

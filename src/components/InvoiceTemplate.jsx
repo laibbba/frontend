@@ -60,6 +60,9 @@ function InvoiceTemplate({
 
   const [scale, setScale] = useState(1);
   const [printing, setPrinting] = useState(false);
+  const [previewOpen, setPreviewOpen] = useState(
+    () => typeof window === "undefined" || window.innerWidth >= 901
+  );
 
   useLayoutEffect(() => {
     const element = viewportRef.current;
@@ -104,6 +107,21 @@ function InvoiceTemplate({
     );
 
     updateField("items", updatedItems);
+  };
+
+  const handleCustomerChange = (customerId) => {
+    const selected = customers.find(
+      (customer) => customer._id === customerId
+    );
+
+    onInvoiceChange?.({
+      ...invoice,
+      customer: customerId,
+      customerName: selected?.name || "",
+      customerAddress: selected?.address || "",
+      customerCity: selected?.city || "",
+      customerPhone: selected?.phone || "",
+    });
   };
 
   // PRINT / SAVE PDF + ACTIVITY LOG
@@ -153,7 +171,7 @@ function InvoiceTemplate({
   if (!invoice) return null;
 
   return (
-    <div className="inv-wrap">
+    <div className={`inv-wrap${editable ? " is-editable" : ""}`}>
 
       {/* TOP TOOLBAR */}
       {editable && (
@@ -204,8 +222,182 @@ function InvoiceTemplate({
         </div>
       )}
 
+      {/* MOBILE / TABLET EDITOR (the A4 page is too small to edit by hand) */}
+      {editable && (
+        <div className="inv-mobile-editor">
+          <section className="inv-mobile-section">
+            <h4>Invoice details</h4>
+
+            <label className="inv-mobile-field">
+              <span>Customer</span>
+              <select
+                value={invoice.customer || ""}
+                onChange={(e) => handleCustomerChange(e.target.value)}
+              >
+                <option value="">Select Customer</option>
+
+                {customers.map((customer) => (
+                  <option key={customer._id} value={customer._id}>
+                    {customer.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {selectedCustomer && (
+              <p className="inv-mobile-customer-hint">
+                {selectedCustomer.address || ""}
+                {selectedCustomer.city
+                  ? `${selectedCustomer.address ? ", " : ""}${selectedCustomer.city}`
+                  : ""}
+                {selectedCustomer.phone
+                  ? ` · ${selectedCustomer.phone}`
+                  : ""}
+              </p>
+            )}
+
+            <label className="inv-mobile-field">
+              <span>Invoice number</span>
+              <input
+                type="text"
+                value={invoice.id || ""}
+                onChange={(e) => updateField("id", e.target.value)}
+                placeholder="Enter invoice number"
+              />
+            </label>
+
+            <div className="inv-mobile-grid">
+              <label className="inv-mobile-field">
+                <span>Invoice date</span>
+                <input
+                  type="date"
+                  value={invoice.date || ""}
+                  onChange={(e) => updateField("date", e.target.value)}
+                />
+              </label>
+
+              <label className="inv-mobile-field">
+                <span>Due date</span>
+                <input
+                  type="date"
+                  value={invoice.dueDate || ""}
+                  onChange={(e) => updateField("dueDate", e.target.value)}
+                />
+              </label>
+            </div>
+
+            <label className="inv-mobile-field">
+              <span>Billing month</span>
+              <input
+                type="month"
+                value={invoice.monthInput || ""}
+                onChange={(e) => updateField("monthInput", e.target.value)}
+              />
+            </label>
+          </section>
+
+          <section className="inv-mobile-section">
+            <h4>Items</h4>
+
+            {items.map((item, index) => (
+              <div className="inv-mobile-item" key={index}>
+                <div className="inv-mobile-item-head">
+                  <span>Item {index + 1}</span>
+
+                  {items.length > 1 && (
+                    <button
+                      type="button"
+                      className="inv-mobile-remove"
+                      onClick={() => onRemoveRow?.(index)}
+                    >
+                      Remove
+                    </button>
+                  )}
+                </div>
+
+                <label className="inv-mobile-field">
+                  <span>Description</span>
+                  <input
+                    type="text"
+                    value={item.description || ""}
+                    onChange={(e) =>
+                      updateItem(index, "description", e.target.value)
+                    }
+                    placeholder="Enter description"
+                  />
+                </label>
+
+                <label className="inv-mobile-field">
+                  <span>Price (PKR)</span>
+                  <input
+                    type="number"
+                    min="0"
+                    value={item.amount ?? ""}
+                    onChange={(e) =>
+                      updateItem(index, "amount", e.target.value)
+                    }
+                    placeholder="0"
+                  />
+                </label>
+              </div>
+            ))}
+
+            <button
+              type="button"
+              className="inv-mobile-add"
+              onClick={onAddRow}
+            >
+              + Add item
+            </button>
+
+            <div className="inv-mobile-total">
+              <span>Grand total</span>
+              <strong>{pkr(grandTotal)}</strong>
+            </div>
+          </section>
+
+          <div className="inv-mobile-actions">
+            <button
+              type="button"
+              className="inv-mobile-save"
+              onClick={onSaveDraft}
+              disabled={saving}
+            >
+              {saving ? "Saving..." : "Save Draft"}
+            </button>
+
+            <button
+              type="button"
+              className="inv-mobile-send"
+              onClick={onSend}
+              disabled={saving}
+            >
+              {saving ? "Sending..." : "Send Invoice"}
+            </button>
+
+            <button
+              type="button"
+              className="inv-mobile-cancel"
+              onClick={onCancel}
+              disabled={saving}
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* INVOICE PAGE */}
-      <div className="inv-viewport" ref={viewportRef}>
+      <details
+        className="inv-preview-panel"
+        open={!editable || previewOpen}
+        onToggle={(event) => {
+          if (editable) setPreviewOpen(event.currentTarget.open);
+        }}
+      >
+        {editable && <summary>Preview invoice</summary>}
+
+        <div className="inv-viewport" ref={viewportRef}>
         <div
           className="inv-sizer"
           style={{
@@ -242,22 +434,9 @@ function InvoiceTemplate({
                       <select
                         className="inv-edit-control"
                         value={invoice.customer || ""}
-                        onChange={(e) => {
-                          const selected = customers.find(
-                            (customer) =>
-                              customer._id === e.target.value
-                          );
-
-                          onInvoiceChange?.({
-                            ...invoice,
-                            customer: e.target.value,
-                            customerName: selected?.name || "",
-                            customerAddress:
-                              selected?.address || "",
-                            customerCity: selected?.city || "",
-                            customerPhone: selected?.phone || "",
-                          });
-                        }}
+                        onChange={(e) =>
+                          handleCustomerChange(e.target.value)
+                        }
                       >
                         <option value="">Select Customer</option>
 
@@ -525,7 +704,8 @@ function InvoiceTemplate({
             </div>
           </div>
         </div>
-      </div>
+        </div>
+      </details>
     </div>
   );
 }

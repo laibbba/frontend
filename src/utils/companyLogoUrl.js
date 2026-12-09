@@ -25,7 +25,18 @@ export const getCompanyLogoUrl = (logoPath) => {
     return value;
   }
 
-  const cleanPath = value.replace(/^\/+/, "");
+  // Legacy rows store "/uploads/company-logos/<file>". Files are served by
+  // the API route (same pattern as payment proofs) so it also works behind
+  // serverless rewrites.
+  const legacyMatch = value.match(
+    /\/?uploads\/company-logos\/(.+)$/i
+  );
+
+  const cleanPath = (
+    legacyMatch
+      ? `api/users/company-logo/${legacyMatch[1]}`
+      : value
+  ).replace(/^\/+/, "");
 
   if (!cleanPath) return "";
 

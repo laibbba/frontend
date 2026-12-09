@@ -130,28 +130,31 @@ function MyInvoices() {
     try {
       setLoading(true);
 
-      const [invoiceResponse, proofResponse] = await Promise.all([
+      const [invoiceResponse, proofResponse, paymentResponse] = await Promise.all([
         API.get("/invoices/my"),
         API.get("/payment-proofs/my"),
+        API.get("/payments/my"),
       ]);
 
       const invoiceData = invoiceResponse.data.data || [];
       const proofData = proofResponse.data.data || [];
+      const paymentData = paymentResponse.data.data || [];
 
-      const invoicesWithDetails = await Promise.all(
-        invoiceData.map(async (invoice) => {
-          const paymentResponse = await API.get(
-            `/payments/my/${invoice._id}`
-          );
+      const paymentsByInvoice = paymentData.reduce((acc, payment) => {
+        const invId = String(payment.invoice?._id || payment.invoice || "");
+        if (!invId) return acc;
+        if (!acc[invId]) acc[invId] = [];
+        acc[invId].push({
+          amount: payment.amountReceived,
+          date: payment.paymentDate,
+          method: payment.paymentMethod,
+          reference: payment.reference,
+        });
+        return acc;
+      }, {});
 
-          const payments = (paymentResponse.data.data || []).map(
-            (payment) => ({
-              amount: payment.amountReceived,
-              date: payment.paymentDate,
-              method: payment.paymentMethod,
-              reference: payment.reference,
-            })
-          );
+      const invoicesWithDetails = invoiceData.map((invoice) => {
+        const payments = paymentsByInvoice[String(invoice._id)] || [];
 
           const invoiceProofs = proofData
             .filter((proof) => {
@@ -195,8 +198,7 @@ function MyInvoices() {
             payments,
             proofs: invoiceProofs,
           };
-        })
-      );
+        });
 
       setInvoices(invoicesWithDetails);
     } catch (error) {
@@ -428,10 +430,7 @@ function MyInvoices() {
               <th>Invoice Date</th>
               <th>Due Date</th>
               <th>Invoice Amount</th>
-              <th>Paid Amount</th>
-              <th>Remaining Balance</th>
               <th>Payment Status</th>
-              <th>Proof Status</th>
               <th>Actions</th>
             </tr>
           </thead>
@@ -439,15 +438,14 @@ function MyInvoices() {
           <tbody>
             {loading ? (
               <tr>
-                <td colSpan="10">Loading invoices...</td>
+                <td colSpan="7">Loading invoices...</td>
               </tr>
             ) : invoices.length === 0 ? (
               <tr>
-                <td colSpan="10">No invoices available.</td>
+                <td colSpan="7">No invoices available.</td>
               </tr>
             ) : (
               invoices.map((invoice) => {
-                const received = getReceivedAmount(invoice);
                 const balance = getBalance(invoice);
                 const status = getPaymentStatus(invoice);
                 const latestProof = invoice.proofs?.[0];
@@ -472,14 +470,6 @@ function MyInvoices() {
                       {formatPKR(invoice.amount)}
                     </td>
 
-                    <td data-label="Paid Amount">
-                      {formatPKR(received)}
-                    </td>
-
-                    <td data-label="Remaining Balance">
-                      {formatPKR(balance)}
-                    </td>
-
                     <td data-label="Payment Status">
                       <span
                         className={`status ${status
@@ -488,22 +478,6 @@ function MyInvoices() {
                       >
                         {status}
                       </span>
-                    </td>
-
-                    <td data-label="Proof Status">
-                      {latestProof ? (
-                        <span
-                          className={`status ${getProofStatusClass(
-                            latestProof.status
-                          )}`}
-                        >
-                          {latestProof.status === "Pending"
-                            ? "Submitted"
-                            : latestProof.status}
-                        </span>
-                      ) : (
-                        <span className="status">Not Submitted</span>
-                      )}
                     </td>
 
                     {/* ALL FOUR ACTIONS */}
@@ -521,23 +495,6 @@ function MyInvoices() {
                           flexWrap: "wrap",
                         }}
                       >
-                        {/* VIEW INVOICE */}
-                        <button
-                          type="button"
-                          className="my-invoice-icon-button"
-                          title="View Invoice"
-                          aria-label="View Invoice"
-                          onClick={() => handleViewInvoice(invoice)}
-                          style={{
-                            ...iconButtonStyle,
-                            background: "#E5EFE5",
-                            borderColor: "#C8D9C8",
-                            color: "#526D58",
-                          }}
-                        >
-                          <Eye size={18} />
-                        </button>
-
                         {/* DIRECT PRINT / SAVE AS PDF */}
                         <button
                           type="button"
@@ -937,6 +894,23 @@ function MyInvoices() {
             <div className="payment-detail">
               <span>Invoice Number</span>
               <strong>{historyInvoice.id}</strong>
+            </div>
+
+            <div className="payment-detail">
+              <span>Proof Status</span>
+              {historyInvoice.proofs?.[0] ? (
+                <span
+                  className={`status ${getProofStatusClass(
+                    historyInvoice.proofs[0].status
+                  )}`}
+                >
+                  {historyInvoice.proofs[0].status === "Pending"
+                    ? "Submitted"
+                    : historyInvoice.proofs[0].status}
+                </span>
+              ) : (
+                <span className="status">Not Submitted</span>
+              )}
             </div>
 
             {/* PAYMENT PROOF / CASH REQUEST SECTION */}

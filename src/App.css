@@ -9777,13 +9777,12 @@ body {
 /* My Invoices — 10 balanced columns (Desktop only) */
 @media (min-width: 1201px) {
   .my-invoices-container {
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
+    overflow-x: visible;
   }
 
   .my-invoices-table {
     width: 100%;
-    min-width: 1270px;
+    min-width: 0;
     table-layout: auto;
   }
 
@@ -9811,25 +9810,19 @@ body {
   }
 
   .my-invoices-table th:nth-child(1),
-  .my-invoices-table td:nth-child(1) { min-width: 95px; }
+  .my-invoices-table td:nth-child(1) { min-width: 0; }
   .my-invoices-table th:nth-child(2),
-  .my-invoices-table td:nth-child(2) { min-width: 130px; }
+  .my-invoices-table td:nth-child(2) { min-width: 0; }
   .my-invoices-table th:nth-child(3),
-  .my-invoices-table td:nth-child(3) { min-width: 115px; }
+  .my-invoices-table td:nth-child(3) { min-width: 0; }
   .my-invoices-table th:nth-child(4),
-  .my-invoices-table td:nth-child(4) { min-width: 115px; }
+  .my-invoices-table td:nth-child(4) { min-width: 0; }
   .my-invoices-table th:nth-child(5),
-  .my-invoices-table td:nth-child(5) { min-width: 125px; }
+  .my-invoices-table td:nth-child(5) { min-width: 0; }
   .my-invoices-table th:nth-child(6),
-  .my-invoices-table td:nth-child(6) { min-width: 115px; }
+  .my-invoices-table td:nth-child(6) { min-width: 0; }
   .my-invoices-table th:nth-child(7),
-  .my-invoices-table td:nth-child(7) { min-width: 140px; }
-  .my-invoices-table th:nth-child(8),
-  .my-invoices-table td:nth-child(8) { min-width: 125px; }
-  .my-invoices-table th:nth-child(9),
-  .my-invoices-table td:nth-child(9) { min-width: 120px; }
-  .my-invoices-table th:nth-child(10),
-  .my-invoices-table td:nth-child(10) { min-width: 190px; }
+  .my-invoices-table td:nth-child(7) { min-width: 0; }
 }
 
 /* Customers — 6 balanced columns (Desktop & Tablet) */

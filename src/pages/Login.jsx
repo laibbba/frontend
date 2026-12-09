@@ -11,6 +11,7 @@ import {
 
 import API from "../services/api";
 import { getCompanyLogoUrl } from "../utils/companyLogoUrl";
+import punjabLogo from "../assets/punjablogo.png";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -18,16 +19,15 @@ function Login() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
-  const [companyLogo, setCompanyLogo] = useState("");
+  const [companyLogo, setCompanyLogo] = useState(punjabLogo);
 
   const navigate = useNavigate();
 
   useEffect(() => {
     const normalizedEmail = email.trim().toLowerCase();
 
-    setCompanyLogo("");
-
     if (!normalizedEmail || !normalizedEmail.includes("@")) {
+      setCompanyLogo(punjabLogo);
       return;
     }
 
@@ -42,13 +42,13 @@ function Login() {
         if (!isActive) return;
 
         setCompanyLogo(
-          getCompanyLogoUrl(response.data.companyLogo || "")
+          getCompanyLogoUrl(response.data.companyLogo || "") || punjabLogo
         );
       } catch (err) {
         if (!isActive) return;
 
         console.error("Company logo fetch failed:", err);
-        setCompanyLogo("");
+        setCompanyLogo(punjabLogo);
       }
     }, 400);
 

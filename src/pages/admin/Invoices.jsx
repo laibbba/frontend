@@ -389,6 +389,11 @@ function Invoices() {
       return false;
     }
 
+    if (!/^\d{1,6}$/.test(invoiceNumber)) {
+      alert("Invoice Number must be numeric and up to 6 digits.");
+      return false;
+    }
+
     const duplicateNumber = invoices.some(
       (invoice) =>
         invoice.id.trim().toLowerCase() === invoiceNumber.toLowerCase() &&

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import API from "../services/api";
 import { getCompanyLogoUrl } from "../utils/companyLogoUrl";
+import punjabLogo from "../assets/punjablogo.png";
 
 function Sidebar({ role, open = false, onClose = () => {} }) {
   const [companyLogo, setCompanyLogo] = useState("");
@@ -75,7 +76,7 @@ function Sidebar({ role, open = false, onClose = () => {} }) {
     { name: "Notifications", path: "/customer/notifications", icon: Bell },
   ];
 
-  const logoUrl = getCompanyLogoUrl(companyLogo);
+  const logoUrl = getCompanyLogoUrl(companyLogo) || punjabLogo;
 
   // LOGOUT
   const handleLogout = async () => {

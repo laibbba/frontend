@@ -248,30 +248,26 @@ function Invoices() {
   // LOAD INVOICES AND PAYMENT HISTORY
   const loadInvoices = useCallback(async () => {
     try {
-      const response = await API.get("/invoices");
+      const [invoiceResponse, paymentResponse] = await Promise.all([
+        API.get("/invoices"),
+        API.get("/payments"),
+      ]);
 
-      const backendInvoices = response.data.data || [];
+      const backendInvoices = invoiceResponse.data.data || [];
+      const backendPayments = paymentResponse.data.data || [];
 
-      const mappedInvoices = await Promise.all(
-        backendInvoices.map(async (invoice) => {
-          let payments = [];
+      const paymentsByInvoice = backendPayments.reduce((acc, payment) => {
+        const invId = String(payment.invoice?._id || payment.invoice || "");
+        if (!invId) return acc;
+        if (!acc[invId]) acc[invId] = [];
+        acc[invId].push(mapPayment(payment));
+        return acc;
+      }, {});
 
-          try {
-            const paymentResponse = await API.get(
-              `/payments/invoice/${invoice._id}`
-            );
-
-            payments = (paymentResponse.data.data || []).map(mapPayment);
-          } catch (error) {
-            console.error(
-              `Payment history failed for ${invoice.invoiceNumber}:`,
-              error.response?.data?.message || error.message
-            );
-          }
-
-          return mapInvoice(invoice, payments);
-        })
-      );
+      const mappedInvoices = backendInvoices.map((invoice) => {
+        const payments = paymentsByInvoice[String(invoice._id)] || [];
+        return mapInvoice(invoice, payments);
+      });
 
       setInvoices(mappedInvoices);
     } catch (error) {

@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 
 import API from "../services/api";
+import { getCompanyLogoUrl } from "../utils/companyLogoUrl";
 
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
@@ -20,17 +21,6 @@ function Login() {
   const [companyLogo, setCompanyLogo] = useState("");
 
   const navigate = useNavigate();
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
-  const getLogoUrl = (logoPath) => {
-    if (!logoPath) return "";
-
-    if (logoPath.startsWith("http")) {
-      return logoPath;
-    }
-
-    return `${SERVER_URL}${logoPath.startsWith("/") ? "" : "/"}${logoPath}`;
-  };
 
   useEffect(() => {
     const normalizedEmail = email.trim().toLowerCase();
@@ -52,7 +42,7 @@ function Login() {
         if (!isActive) return;
 
         setCompanyLogo(
-          getLogoUrl(response.data.companyLogo || "")
+          getCompanyLogoUrl(response.data.companyLogo || "")
         );
       } catch (err) {
         if (!isActive) return;

@@ -13,6 +13,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import API from "../services/api";
+import { getCompanyLogoUrl } from "../utils/companyLogoUrl";
 
 function Sidebar({ role, open = false, onClose = () => {} }) {
   const [companyLogo, setCompanyLogo] = useState("");
@@ -20,7 +21,6 @@ function Sidebar({ role, open = false, onClose = () => {} }) {
   const [activityOpen, setActivityOpen] = useState(false);
 
   const navigate = useNavigate();
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
 
   // FETCH CUSTOMER COMPANY LOGO
   useEffect(() => {
@@ -75,11 +75,7 @@ function Sidebar({ role, open = false, onClose = () => {} }) {
     { name: "Notifications", path: "/customer/notifications", icon: Bell },
   ];
 
-  const logoUrl = companyLogo
-    ? companyLogo.startsWith("http")
-      ? companyLogo
-      : `${SERVER_URL}${companyLogo.startsWith("/") ? "" : "/"}${companyLogo}`
-    : "";
+  const logoUrl = getCompanyLogoUrl(companyLogo);
 
   // LOGOUT
   const handleLogout = async () => {

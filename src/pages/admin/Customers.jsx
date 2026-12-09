@@ -13,6 +13,7 @@ import {
 
 import Header from "../../components/Header";
 import API from "../../services/api";
+import { getCompanyLogoUrl } from "../../utils/companyLogoUrl";
 
 function Customers() {
   const [customers, setCustomers] = useState([]);
@@ -42,8 +43,6 @@ function Customers() {
   const [savingPassword, setSavingPassword] = useState(false);
   const [showPasswordFields, setShowPasswordFields] = useState(false);
 
-  const SERVER_URL = import.meta.env.VITE_SERVER_URL;
-
   // CLOSE ACTION MENU ON OUTSIDE CLICK OR ESCAPE
   useEffect(() => {
     if (!openMenuId) return;
@@ -70,15 +69,7 @@ function Customers() {
   }, [openMenuId]);
 
   // LOGO URL
-  const getLogoUrl = (logoPath) => {
-    if (!logoPath) return "";
-
-    if (logoPath.startsWith("http")) {
-      return logoPath;
-    }
-
-    return `${SERVER_URL}${logoPath.startsWith("/") ? "" : "/"}${logoPath}`;
-  };
+  const getLogoUrl = (logoPath) => getCompanyLogoUrl(logoPath);
 
   // FORMAT CUSTOMER ADDRESS
   const getCustomerAddress = (customer) => {
@@ -134,8 +125,8 @@ function Customers() {
       return;
     }
 
-    if (file.size > 5 * 1024 * 1024) {
-      alert("Logo size must be less than 5MB.");
+    if (file.size > 4 * 1024 * 1024) {
+      alert("Logo size must be less than 4MB.");
       e.target.value = "";
       return;
     }

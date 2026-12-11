@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 import { getCompanyLogoUrl } from "../../utils/companyLogoUrl";
 
 function Customers() {
@@ -498,23 +498,37 @@ function Customers() {
 
             <form
               onSubmit={editingId ? handleEditCustomer : handleAddCustomer}
+              autoComplete="off"
             >
+              {/* Decoy fields to prevent browser autofill of admin credentials */}
+              {!editingId && (
+                <div style={{ position: "absolute", opacity: 0, height: 0, overflow: "hidden", pointerEvents: "none" }} aria-hidden="true">
+                  <input type="text" name="prevent_autofill_username" autoComplete="username" tabIndex={-1} readOnly />
+                  <input type="password" name="prevent_autofill_password" autoComplete="current-password" tabIndex={-1} readOnly />
+                </div>
+              )}
               <label>Company Name</label>
               <input
                 type="text"
+                name="customer_name"
                 placeholder="Enter company name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
+                autoComplete="off"
                 required
               />
 
               <label>Email Address</label>
               <input
                 type="email"
+                name="customer_email"
                 placeholder="Enter email address"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 readOnly={Boolean(editingId)}
+                autoComplete="off"
+                autoCapitalize="none"
+                spellCheck={false}
                 required
               />
 
@@ -529,9 +543,11 @@ function Customers() {
                   <label>Password</label>
                   <input
                     type="password"
+                    name="customer_new_password"
                     placeholder="Create customer password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    autoComplete="new-password"
                     required
                     minLength={6}
                   />

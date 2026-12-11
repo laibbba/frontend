@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 
 function CustomerDashboard() {
   const [invoices, setInvoices] = useState([]);

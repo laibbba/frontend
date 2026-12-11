@@ -11,11 +11,12 @@ import {
 } from "lucide-react";
 
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 
 function AdminDashboard() {
-  const [summary, setSummary] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const cachedDashboard = getCachedResponse("/dashboard");
+  const [summary, setSummary] = useState(cachedDashboard?.data || null);
+  const [loading, setLoading] = useState(!cachedDashboard?.data);
   const [error, setError] = useState("");
   const [openSection, setOpenSection] = useState(null);
 
@@ -71,11 +72,11 @@ function AdminDashboard() {
         subtitle="Welcome to your admin panel."
       />
 
-      {loading ? (
+      {loading && !summary ? (
         <p>Loading dashboard...</p>
-      ) : error ? (
+      ) : error && !summary ? (
         <p>{error}</p>
-      ) : (
+      ) : summary ? (
         <>
           {/* FINANCIAL OVERVIEW */}
 
@@ -644,7 +645,7 @@ function AdminDashboard() {
 
           </section>
         </>
-      )}
+      ) : null}
     </main>
   );
 }

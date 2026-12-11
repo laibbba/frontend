@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 
 function AdminProfile() {
   const [adminName, setAdminName] = useState("");
@@ -20,15 +20,18 @@ function AdminProfile() {
 
   // FETCH ADMIN PROFILE
   useEffect(() => {
+    const apply = (user) => {
+      setAdminName(user.name || "");
+      setEmail(user.email || "");
+      setPhone(user.phone || "");
+      setAddress(user.address || "");
+    };
+    if (cachedProfile?.data) apply(cachedProfile.data);
     const fetchProfile = async () => {
       try {
         const response = await API.get("/users/profile");
         const user = response.data.data;
-
-        setAdminName(user.name || "");
-        setEmail(user.email || "");
-        setPhone(user.phone || "");
-        setAddress(user.address || "");
+        apply(user);
       } catch (error) {
         alert(error.response?.data?.message || "Failed to load profile");
       } finally {

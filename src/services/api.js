@@ -1,5 +1,59 @@
+﻿import axios from "axios";
 
-import axios from "axios";
+const CACHE_PREFIX = "ims_api_cache:";
+
+const canUseStorage = () => {
+  try {
+    return typeof window !== "undefined" && !!window.sessionStorage;
+  } catch {
+    return false;
+  }
+};
+
+const cacheKey = (url, params) => {
+  const p = params ? JSON.stringify(params) : "";
+  return `${CACHE_PREFIX}${url}?${p}`;
+};
+
+export const getCachedResponse = (url, config = {}) => {
+  if (!canUseStorage()) return null;
+  try {
+    const raw = window.sessionStorage.getItem(cacheKey(url, config.params));
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    return parsed?.data ?? null;
+  } catch {
+    return null;
+  }
+};
+
+export const setCachedResponse = (url, config = {}, data) => {
+  if (!canUseStorage()) return;
+  try {
+    window.sessionStorage.setItem(
+      cacheKey(url, config.params),
+      JSON.stringify({ ts: Date.now(), data })
+    );
+  } catch {
+    // ignore quota / privacy errors
+  }
+};
+
+export const clearApiCache = (predicate) => {
+  if (!canUseStorage()) return;
+  try {
+    const keys = [];
+    for (let i = 0; i < window.sessionStorage.length; i++) {
+      const k = window.sessionStorage.key(i);
+      if (k && k.startsWith(CACHE_PREFIX)) keys.push(k);
+    }
+    keys.forEach((k) => {
+      if (!predicate || predicate(k)) window.sessionStorage.removeItem(k);
+    });
+  } catch {
+    // ignore
+  }
+};
 
 const API = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
@@ -32,7 +86,21 @@ API.interceptors.request.use(
 );
 
 API.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    try {
+      const method = (response.config?.method || "get").toLowerCase();
+      const url = response.config?.url || "";
+      if (method === "get" && response.status === 200) {
+        setCachedResponse(url, response.config, response.data);
+      } else if (["post", "put", "patch", "delete"].includes(method)) {
+        // Data changed; clear cached GETs so next view revalidates.
+        clearApiCache();
+      }
+    } catch {
+      // never block the response
+    }
+    return response;
+  },
   (error) => {
     const status = error.response?.status;
     const requestUrl = error.config?.url || "";
@@ -41,6 +109,7 @@ API.interceptors.response.use(
     if (status === 401 && !requestUrl.includes("/auth/login")) {
       localStorage.removeItem("token");
       localStorage.removeItem("user");
+      clearApiCache();
       window.dispatchEvent(new Event("auth:unauthorized"));
     }
 

@@ -10,7 +10,7 @@ import {
 
 import Header from "../../components/Header";
 import InvoiceTemplate from "../../components/InvoiceTemplate";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 import { preparePaymentProofFile } from "../../utils/compressImage";
 
 const formatPKR = (amount) =>
@@ -99,7 +99,8 @@ const iconButtonStyle = {
 };
 
 function MyInvoices() {
-  const [invoices, setInvoices] = useState([]);
+  const cachedMyInvoices = getCachedResponse("/invoices/my");
+  const [invoices, setInvoices] = useState(cachedMyInvoices?.data || []);
 
   const [selectedInvoice, setSelectedInvoice] = useState(null);
   const [historyInvoice, setHistoryInvoice] = useState(null);
@@ -120,7 +121,7 @@ function MyInvoices() {
 
   const [paymentMethod, setPaymentMethod] = useState("Bank Transfer");
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedMyInvoices);
   const [submitting, setSubmitting] = useState(false);
 
   const isCashPayment = paymentMethod === "Cash (Hand-to-Hand)";

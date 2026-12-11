@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { Eye, X } from "lucide-react";
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 import {
   getPaymentProofUrl,
   isPdfFile,
@@ -34,26 +34,25 @@ function Payments() {
   const getProofUrl = (fileName) => getPaymentProofUrl(fileName);
 
   // FETCH PAYMENT PROOFS
-  const fetchPayments = useCallback(async () => {
+  const fetchPayments = useCallback(async (showLoader = false) => {
     try {
-      setLoading(true);
+      if (showLoader) setLoading(true);
       setError("");
 
       const response = await API.get("/payment-proofs");
 
       setPayments(response.data.data || []);
     } catch (err) {
-      setError(
-        err.response?.data?.message ||
-          "Failed to load payment proofs."
-      );
+      if (!payments.length) {
+        setError(err.response?.data?.message || "Failed to load payment proofs.");
+      }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [payments.length]);
 
   useEffect(() => {
-    fetchPayments();
+    fetchPayments(!cachedPayments);
   }, [fetchPayments]);
 
   // OPEN VIEW PROOF MODAL

@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 import { getPaymentProofUrl } from "../../utils/paymentProofUrl";
 
 function PaymentHistory() {

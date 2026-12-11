@@ -2,7 +2,7 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import Header from "../../components/Header";
 import InvoiceTemplate from "../../components/InvoiceTemplate";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 
 import {
   Eye,
@@ -199,9 +199,11 @@ const mapInvoice = (invoice, payments = []) => {
 };
 
 function Invoices() {
-  const [invoices, setInvoices] = useState([]);
-  const [customers, setCustomers] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const cachedInvoices = getCachedResponse("/invoices");
+  const cachedCustomers = getCachedResponse("/users/customers");
+  const [invoices, setInvoices] = useState(cachedInvoices?.data || []);
+  const [customers, setCustomers] = useState(cachedCustomers?.data || []);
+  const [loading, setLoading] = useState(!(cachedInvoices && cachedCustomers));
   const [sendingInvoiceId, setSendingInvoiceId] = useState(null);
   const [savingInvoice, setSavingInvoice] = useState(false);
   const savingRef = useRef(false);

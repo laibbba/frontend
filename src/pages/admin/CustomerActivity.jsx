@@ -10,7 +10,7 @@ import {
   XCircle,
 } from "lucide-react";
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 
 function CustomerActivity() {
   const [activities, setActivities] = useState([]);

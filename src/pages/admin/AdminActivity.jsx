@@ -10,7 +10,7 @@ import {
   XCircle,
 } from "lucide-react";
 import Header from "../../components/Header";
-import API from "../../services/api";
+import API, { getCachedResponse } from "../../services/api";
 
 function AdminActivity() {
   const [activities, setActivities] = useState([]);

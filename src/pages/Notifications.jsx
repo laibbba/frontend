@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 
 import Header from "../components/Header";
-import API from "../services/api";
+import API, { getCachedResponse } from "../services/api";
 
 function Notifications({ role }) {
   const [notifications, setNotifications] = useState([]);

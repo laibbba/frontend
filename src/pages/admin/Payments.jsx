@@ -22,8 +22,9 @@ const formatDate = (value) => {
 };
 
 function Payments() {
-  const [payments, setPayments] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const cachedPayments = getCachedResponse("/payment-proofs");
+  const [payments, setPayments] = useState(cachedPayments?.data || []);
+  const [loading, setLoading] = useState(!cachedPayments);
   const [error, setError] = useState("");
 
   const [selectedPayment, setSelectedPayment] = useState(null);
@@ -43,17 +44,21 @@ function Payments() {
 
       setPayments(response.data.data || []);
     } catch (err) {
-      if (!payments.length) {
-        setError(err.response?.data?.message || "Failed to load payment proofs.");
-      }
+      setPayments((prev) => {
+        if (prev.length === 0) {
+          setError(err.response?.data?.message || "Failed to load payment proofs.");
+        }
+        return prev;
+      });
     } finally {
       setLoading(false);
     }
-  }, [payments.length]);
+  }, []);
 
   useEffect(() => {
     fetchPayments(!cachedPayments);
-  }, [fetchPayments]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // OPEN VIEW PROOF MODAL
   const handleViewProof = (payment) => {

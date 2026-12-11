@@ -1,15 +1,16 @@
-
+﻿
 import { useState, useEffect } from "react";
 import Header from "../../components/Header";
 import API, { getCachedResponse } from "../../services/api";
 
 function AdminProfile() {
-  const [adminName, setAdminName] = useState("");
-  const [email, setEmail] = useState("");
-  const [phone, setPhone] = useState("");
-  const [address, setAddress] = useState("");
+  const cachedProfile = getCachedResponse("/users/profile");
+  const [adminName, setAdminName] = useState(cachedProfile?.data?.name || "");
+  const [email, setEmail] = useState(cachedProfile?.data?.email || "");
+  const [phone, setPhone] = useState(cachedProfile?.data?.phone || "");
+  const [address, setAddress] = useState(cachedProfile?.data?.address || "");
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(!cachedProfile?.data);
   const [saving, setSaving] = useState(false);
 
   // CHANGE PASSWORD STATES
@@ -33,7 +34,7 @@ function AdminProfile() {
         const user = response.data.data;
         apply(user);
       } catch (error) {
-        alert(error.response?.data?.message || "Failed to load profile");
+        if (!cachedProfile?.data) alert(error.response?.data?.message || "Failed to load profile");
       } finally {
         setLoading(false);
       }
@@ -50,7 +51,6 @@ function AdminProfile() {
     try {
       const response = await API.put("/users/profile", {
         name: adminName,
-        email,
         phone,
         address,
       });
@@ -157,9 +157,11 @@ function AdminProfile() {
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              readOnly
+              disabled
               required
             />
+            <small>Email address is locked and cannot be changed.</small>
           </div>
 
           <div className="profile-field">
@@ -253,3 +255,4 @@ function AdminProfile() {
 }
 
 export default AdminProfile;
+

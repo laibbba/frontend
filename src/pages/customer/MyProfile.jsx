@@ -1,4 +1,4 @@
-
+﻿
 import { useState, useEffect } from "react";
 import Header from "../../components/Header";
 import API, { getCachedResponse } from "../../services/api";
@@ -50,7 +50,6 @@ function MyProfile() {
     try {
       const response = await API.put("/users/profile", {
         name: companyName,
-        email,
         phone,
         address,
         city,
@@ -157,9 +156,11 @@ function MyProfile() {
             <input
               type="email"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              readOnly
+              disabled
               required
             />
+            <small>Email address cannot be changed.</small>
           </div>
 
           <div className="profile-field">
@@ -263,3 +264,5 @@ function MyProfile() {
 }
 
 export default MyProfile;
+
+

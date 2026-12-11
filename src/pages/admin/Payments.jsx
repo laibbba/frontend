@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react";
-import { Eye, X } from "lucide-react";
+import { Eye, X, Trash2 } from "lucide-react";
 import Header from "../../components/Header";
 import API, { getCachedResponse } from "../../services/api";
 import {
@@ -12,7 +12,7 @@ const formatPKR = (amount) =>
   `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
 
 const formatDate = (value) => {
-  if (!value) return "—";
+  if (!value) return "â€”";
 
   return new Date(value).toLocaleDateString("en-PK", {
     day: "2-digit",
@@ -103,6 +103,43 @@ function Payments() {
     }
   };
 
+  // DELETE PAYMENT PROOF
+  const handleDelete = async (payment) => {
+    const label = payment?.invoice?.invoiceNumber || "this payment";
+    const confirmed = window.confirm(`Delete payment record for ${label}? This action cannot be undone.`);
+    if (!confirmed) return;
+
+    try {
+      await API.delete(`/payment-proofs/${payment._id}`);
+      if (selectedPayment?._id === payment._id) {
+        closeModal();
+      }
+      await fetchPayments();
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to delete payment proof.");
+    }
+  };
+
+  // DELETE PAYMENT PROOF
+  const handleDeletePayment = async (payment) => {
+    const label = payment.invoice?.invoiceNumber || "this payment proof";
+    const confirmed = window.confirm(
+      `Delete payment proof for ${label}? This will remove the proof record${payment.status === "Approved" ? " and its recorded payment" : ""}.`
+    );
+    if (!confirmed) return;
+
+    try {
+      await API.delete(`/payment-proofs/${payment._id}`);
+      setPayments((prev) => prev.filter((p) => p._id !== payment._id));
+      if (selectedPayment?._id === payment._id) {
+        closeModal();
+      }
+      alert("Payment proof deleted successfully.");
+    } catch (err) {
+      alert(err.response?.data?.message || "Failed to delete payment proof.");
+    }
+  };
+
   // CLOSE MODAL
   const closeModal = () => {
     setModalType("");
@@ -154,11 +191,11 @@ function Payments() {
               payments.map((payment) => (
                 <tr key={payment._id}>
                   <td data-label="Invoice No.">
-                    {payment.invoice?.invoiceNumber || "—"}
+                    {payment.invoice?.invoiceNumber || "â€”"}
                   </td>
 
                   <td data-label="Customer">
-                    {payment.customer?.name || "—"}
+                    {payment.customer?.name || "â€”"}
                   </td>
 
                   <td data-label="Amount">{formatPKR(payment.amount)}</td>
@@ -196,15 +233,27 @@ function Payments() {
                           : payment.status}
                       </span>
 
-                      <button
-                        type="button"
-                        className="payment-proof-eye-button"
-                        title="View Proof"
-                        aria-label="View Proof"
-                        onClick={() => handleViewProof(payment)}
-                      >
-                        <Eye size={19} />
-                      </button>
+                      <div className="payment-row-actions">
+                        <button
+                          type="button"
+                          className="payment-proof-eye-button"
+                          title="View Proof"
+                          aria-label="View Proof"
+                          onClick={() => handleViewProof(payment)}
+                        >
+                          <Eye size={19} />
+                        </button>
+
+                        <button
+                          type="button"
+                          className="payment-proof-eye-button payment-delete-button"
+                          title="Delete"
+                          aria-label="Delete payment proof"
+                          onClick={() => handleDeletePayment(payment)}
+                        >
+                          <Trash2 size={18} />
+                        </button>
+                      </div>
                     </div>
                   </td>
                 </tr>
@@ -241,14 +290,14 @@ function Payments() {
             <div className="payment-detail">
               <span>Invoice Number</span>
               <strong>
-                {selectedPayment.invoice?.invoiceNumber || "—"}
+                {selectedPayment.invoice?.invoiceNumber || "â€”"}
               </strong>
             </div>
 
             <div className="payment-detail">
               <span>Customer</span>
               <strong>
-                {selectedPayment.customer?.name || "—"}
+                {selectedPayment.customer?.name || "â€”"}
               </strong>
             </div>
 
@@ -267,7 +316,7 @@ function Payments() {
             <div className="payment-detail">
               <span>Payment Method</span>
               <strong>
-                {selectedPayment.paymentMethod || "—"}
+                {selectedPayment.paymentMethod || "â€”"}
               </strong>
             </div>
 
@@ -297,7 +346,7 @@ function Payments() {
                         fontSize: "14px",
                       }}
                     >
-                      PDF file — open it in a new tab to view.
+                      PDF file â€” open it in a new tab to view.
                     </p>
                   ) : (
                     <img
@@ -325,7 +374,7 @@ function Payments() {
                   ? new Date(
                       selectedPayment.createdAt
                     ).toLocaleString("en-PK")
-                  : "—"}
+                  : "â€”"}
               </strong>
             </div>
 
@@ -384,14 +433,14 @@ function Payments() {
             <div className="payment-detail">
               <span>Invoice Number</span>
               <strong>
-                {selectedPayment.invoice?.invoiceNumber || "—"}
+                {selectedPayment.invoice?.invoiceNumber || "â€”"}
               </strong>
             </div>
 
             <div className="payment-detail">
               <span>Customer</span>
               <strong>
-                {selectedPayment.customer?.name || "—"}
+                {selectedPayment.customer?.name || "â€”"}
               </strong>
             </div>
 
@@ -448,3 +497,5 @@ function Payments() {
 }
 
 export default Payments;
+
+
